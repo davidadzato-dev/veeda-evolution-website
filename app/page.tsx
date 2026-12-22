@@ -3,34 +3,8 @@ import { Footer, Outline, Reel, Wave, WallSlogan } from '@/components/sections';
 import { LogoPlay } from '@/components/interactive/LogoPlay';
 import { ChunkDrips, EdgeDrips, Shard } from '@/components/patterns/Patterns';
 import { PageMotion } from '@/components/motion/PageMotion';
-import { HOME_SERVICES, EVENTS } from '@/content/home';
-
-const split = (n: string) =>
-  n === 'EVENT MANAGEMENT' ? (
-    <>
-      EVENT
-      <br />
-      MANAGEMENT
-    </>
-  ) : n === 'AUDIO-VISUAL' ? (
-    <>
-      AUDIO-
-      <br />
-      VISUAL
-    </>
-  ) : n === 'BRAND ACTIVATIONS' ? (
-    <>
-      BRAND
-      <br />
-      ACTIVATIONS
-    </>
-  ) : (
-    <>
-      ADVER-
-      <br />
-      TISING
-    </>
-  );
+import { CASES, EVENTS } from '@/content/home';
+import { TLink } from '@/components/ui/TLink';
 
 export default function Home() {
   return (
@@ -157,31 +131,50 @@ export default function Home() {
         </div>
       </Sec>
 
-      <Sec bg={C.forest} ch="Services" h={1000} cls="svcPin">
-        <h2 className="sr">Our four services</h2>
+      {/* pinned: one E morphs and recolours through the case studies; the photo and the details swap with it */}
+      <Sec bg={C.forest} ch="Case studies" h={1000} cls="casePin">
+        <h2 className="sr">Case studies</h2>
+        <Abs x={60} y={140} fs={17} c={C.green} cls="caseCount">
+          (Case studies) 01 / 0{CASES.length}
+        </Abs>
         <div
           className="abs E svM"
           style={{ left: '374rem', top: '170rem', width: '980rem', height: '680rem', background: C.orange }}
         />
-        {HOME_SERVICES.map(([n, num, col, d], i) => (
-          <div key={n} className="svL" data-col={col} style={{ position: 'absolute', inset: 0, color: col }}>
-            <div className="abs mk" style={{ inset: 0 }}>
-              <h3
-                className="abs unb svN fs"
-                style={{
-                  ...(i % 2
-                    ? { left: `${374 + 980 * 0.2 + 30}rem` }
-                    : { right: `${1728 - 374 - 980 + 48}rem`, textAlign: 'right' }),
-                  top: '210rem',
-                  fontSize: '78rem',
-                  ['--fs' as string]: 78,
-                  ['--mfs' as string]: '30px',
-                  lineHeight: 0.92,
-                  color: C.night,
-                }}
-              >
-                {split(n)}
-              </h3>
+        {CASES.map((c, i) => (
+          <div key={c.img} className="svL" data-col={c.col} style={{ position: 'absolute', inset: 0, color: c.col }}>
+            <h3
+              className="abs unb svN fs"
+              style={{
+                ...(i % 2
+                  ? { left: `${374 + 980 * 0.2 + 30}rem` }
+                  : { right: `${1728 - 374 - 980 + 48}rem`, textAlign: 'right' }),
+                top: '210rem',
+                fontSize: '78rem',
+                ['--fs' as string]: 78,
+                ['--mfs' as string]: '30px',
+                lineHeight: 0.92,
+                color: C.night,
+              }}
+            >
+              {c.name[0]}
+              <br />
+              {c.name[1]}
+            </h3>
+            <div
+              className="abs svP isPh"
+              style={{
+                left: `${i % 2 ? 930 : 280}rem`,
+                top: '470rem',
+                width: '520rem',
+                height: '340rem',
+                transform: `rotate(${i % 2 ? 4 : -4}deg)`,
+                boxShadow: '0 30rem 50rem rgba(0,0,0,.45)',
+                overflow: 'hidden',
+                ['--ar' as string]: '520 / 340',
+              }}
+            >
+              <Ph img={c.img} />
             </div>
             <div
               className="abs unb svNum fs"
@@ -191,10 +184,10 @@ export default function Home() {
                 fontSize: '150rem',
                 ['--fs' as string]: 150,
                 ['--mfs' as string]: '40px',
-                color: col,
+                color: c.col,
               }}
             >
-              {num}
+              0{i + 1}
             </div>
             <div
               className="abs svD fs"
@@ -205,10 +198,18 @@ export default function Home() {
                 fontSize: '20rem',
                 ['--fs' as string]: 20,
                 lineHeight: 1.3,
-                color: col,
+                color: c.col,
               }}
             >
-              {d}
+              {c.meta}
+              {c.href ? (
+                <>
+                  <br />
+                  <TLink href={c.href} style={{ textDecoration: 'underline' }}>
+                    See the case →
+                  </TLink>
+                </>
+              ) : null}
             </div>
           </div>
         ))}
@@ -216,7 +217,7 @@ export default function Home() {
           className="abs svDots"
           style={{ left: 0, width: '100%', top: '960rem', textAlign: 'center', color: C.green }}
         >
-          {[0, 1, 2, 3].map(i => (
+          {CASES.map((_, i) => (
             <i key={i} className={i ? '' : 'on'} />
           ))}
         </div>

@@ -89,4 +89,4 @@ export function swapText(els: (HTMLElement | null)[], values: string[], rem: num
 }
 
 /** Selector for sections that run their own pinned scroll story (other effects leave them alone). */
-export const PINNED = '.svcPin,.typePin,.yearPin,.stackPin';
+export const PINNED = '.casePin,.typePin,.yearPin,.stackPin';

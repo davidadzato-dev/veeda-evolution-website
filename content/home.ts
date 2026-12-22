@@ -1,26 +1,18 @@
-/** Home page content: the four services and the events in the "Our work" scroller. */
+/** Home page content: the case studies and the events in the "Our work" scroller. */
 import { C } from '@/components/ui/kit';
 
-export const HOME_SERVICES: [string, string, string, string][] = [
-  [
-    'EVENT MANAGEMENT',
-    '01',
-    C.orange,
-    'From conceptualisation to execution, we create and manage scripted and unscripted events.',
-  ],
-  [
-    'AUDIO-VISUAL',
-    '02',
-    C.yellow,
-    'Young and vibrant talents who bring ideas to life and create quality content for a diverse audience.',
-  ],
-  [
-    'BRAND ACTIVATIONS',
-    '03',
-    C.green,
-    'Connecting brands and consumers, creating a sense of belonging and inducing purchasing behaviour.',
-  ],
-  ['ADVERTISING', '04', C.cream, 'Advertising and media buying. Description to come from E-volution.'],
+/** Home "Case studies": one pinned screen, the E morphs through these as you scroll. Only 3i has a full case page so far. */
+export const CASES = [
+  {
+    name: ['3i AFRICA', 'SUMMIT'],
+    img: 'i3speaker',
+    col: C.orange,
+    meta: 'Keynotes, panels and pitches · AICC, Accra · 2026',
+    href: '/work/3i-africa-summit/',
+  },
+  { name: ['GUBA', 'AWARDS'], img: 'guba', col: C.yellow, meta: 'Awards night · London · 2023', href: '' },
+  { name: ['ZENITH BANK', 'HEALTH WALK'], img: 'zenith', col: C.green, meta: 'Health walk · Accra · 2025', href: '' },
+  { name: ['INTERCEM', 'AFRICA'], img: 'intercem', col: C.cream, meta: 'Conference · Ghana · 2026', href: '' },
 ];
 export const EVENTS = [
   { name: 'GUBA AWARDS', name2: 'GUBA Awards', img: 'guba', where: 'London · 2023', format: 'Awards night', case: '' },

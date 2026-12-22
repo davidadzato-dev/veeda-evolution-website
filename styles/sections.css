@@ -233,10 +233,21 @@
   .olsec {
     gap: 4px;
   }
-  .svcPin .svM {
+  .casePin .svM,
+  .casePin .caseCount {
     display: none;
   }
-  .svcPin .svL {
+  .casePin .svP {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 520 / 340;
+    transform: none !important;
+    order: -1;
+  }
+  .casePin .svL {
     position: relative !important;
     inset: auto !important;
     width: 100%;
@@ -246,10 +257,10 @@
     flex-direction: column;
     gap: 8px;
   }
-  .svcPin .svL .abs {
+  .casePin .svL .abs {
     opacity: 1 !important;
   }
-  .svcPin .svN {
+  .casePin .svN {
     color: inherit !important;
   }
   .stack,
@@ -387,7 +398,7 @@
   .footer .fin {
     padding-top: 0;
   }
-  .svcPin .svL {
+  .casePin .svL {
     color: inherit;
   }
 }
@@ -539,5 +550,18 @@
   }
   .yearPin .yCap {
     display: none;
+  }
+}
+
+/* case studies: only the case on screen takes clicks */
+.casePin .svL {
+  pointer-events: none;
+}
+.casePin .svL[data-on] a {
+  pointer-events: auto;
+}
+@media (max-width: 767px) {
+  .casePin .svL a {
+    pointer-events: auto;
   }
 }

@@ -44,18 +44,24 @@ const RECT_POINTS = [
 
 const hasOwnPin = (s: HTMLElement) => s.matches(PINNED) || !!s.querySelector('.reelFull');
 
-export function sectionTransitions({ $$ }: MotionCtx) {
+export function sectionTransitions({ $$, onRevert }: MotionCtx) {
   const sections = $$<HTMLElement>(':scope > .sec, :scope > .pin-spacer > .sec');
 
-  sections.forEach((sec, i) => {
-    // later sections stack above earlier ones; pinned sections sit in a pin-spacer, so layer that too
-    sec.style.zIndex = String(i + 1);
-    const wrap = sec.parentElement;
-    if (wrap?.classList.contains('pin-spacer')) {
-      wrap.style.position = 'relative';
-      wrap.style.zIndex = String(i + 1);
-    }
+  // later sections stack above earlier ones. A pinned section sits in a pin-spacer, so the spacer is layered too.
+  // ScrollTrigger puts back a pinned section's original inline styles whenever it refreshes, so this runs after each refresh.
+  const layer = () =>
+    sections.forEach((sec, i) => {
+      sec.style.zIndex = String(i + 1);
+      const wrap = sec.parentElement;
+      if (wrap?.classList.contains('pin-spacer')) {
+        wrap.style.position = 'relative';
+        wrap.style.zIndex = String(i + 1);
+      }
+    });
+  ScrollTrigger.addEventListener('refresh', layer);
+  onRevert(() => ScrollTrigger.removeEventListener('refresh', layer));
 
+  sections.forEach((sec, i) => {
     // outgoing: hold for one screen, tilt back and darken
     const next = sections[i + 1];
     if (next && !hasOwnPin(sec)) {
@@ -117,4 +123,5 @@ export function sectionTransitions({ $$ }: MotionCtx) {
       });
     }
   });
+  layer();
 }

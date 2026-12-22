@@ -17,7 +17,7 @@ import { createCtx } from './utils';
 import { setChapter, trackChapters } from './effects/chapters';
 import { headingsRise, manifesto, outlineFill, speedLean, waves } from './effects/text';
 import { heroes, heroMouseDepth } from './effects/heroes';
-import { eventsPin, reelPin, servicesPin, typesPin, yearsPin } from './effects/pins';
+import { eventsPin, reelPin, casesPin, typesPin, yearsPin } from './effects/pins';
 import {
   cardsParallax,
   depthFloat,
@@ -60,7 +60,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
 
         if (!c.mobile) {
           reelPin(c);
-          servicesPin(c);
+          casesPin(c);
           cardsParallax(c);
           footerReveal(c);
           desktopFloats(c);

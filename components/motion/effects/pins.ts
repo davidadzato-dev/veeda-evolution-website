@@ -1,7 +1,7 @@
 /**
  * Pinned scroll stories (desktop): the section holds still while scrolling drives what happens inside it.
  *   reelPin      Home, Services: the showreel tile opens up to fill the screen
- *   servicesPin  Home: one E morphs and recolours through the four services
+ *   casesPin     Home "Case studies": one E morphs and recolours through the case studies; photo and details follow
  *   eventsPin    Home "Our work": the event names scroll through; the sharp one sets the photo and details
  *   yearsPin     About "Since 2010": the years roll through; the photo and caption follow
  *   typesPin     Work "Events by type": the highlight steps down the types; photo, heading and event follow
@@ -37,13 +37,17 @@ export function reelPin({ $, $$ }: MotionCtx) {
   });
 }
 
-export function servicesPin({ $, $$, rem }: MotionCtx) {
-  $$('.svcPin').forEach(sec => {
+export function casesPin({ $, $$, rem }: MotionCtx) {
+  $$('.casePin').forEach(sec => {
     const E = $('.svM', sec),
       services = $$('.svL', sec),
-      dots = $$('.svDots i', sec);
+      dots = $$('.svDots i', sec),
+      count = $('.caseCount', sec),
+      n = services.length;
     const shapes = [E_SHAPES.E, E_SHAPES.Ef, E_SHAPES.Eb, E_SHAPES.Ebf];
-    const parts = (l: HTMLElement) => [$('.svN', l), $('.svNum', l), $('.svD', l)];
+    const parts = (l: HTMLElement) => [$('.svN', l), $('.svP', l), $('.svNum', l), $('.svD', l)].filter(Boolean);
+    const activate = (i: number) => services.forEach((l, j) => l.toggleAttribute('data-on', j === i));
+    activate(0);
 
     services.forEach((l, i) => gsap.set(parts(l), { opacity: i ? 0 : 1, y: i ? 120 * rem() : 0 }));
     gsap.set(E, { clipPath: shapes[0] });
@@ -55,14 +59,16 @@ export function servicesPin({ $, $$, rem }: MotionCtx) {
         pin: true,
         scrub: 0.6,
         onUpdate: st => {
-          const i = Math.min(3, Math.round(st.progress * 3));
+          const i = Math.min(n - 1, Math.round(st.progress * (n - 1)));
           dots.forEach((d, j) => d.classList.toggle('on', j === i));
+          activate(i);
+          if (count) count.textContent = `(Case studies) 0${i + 1} / 0${n}`;
           document.documentElement.style.setProperty('--a', services[i].dataset.col!);
         },
       },
     });
     tl.from(E, { scale: 0.55, rotation: -8, duration: 0.5, ease: 'back.out(1.4)' });
-    for (let i = 1; i < 4; i++) {
+    for (let i = 1; i < n; i++) {
       tl.to(
         parts(services[i - 1]),
         { opacity: 0, y: -120 * rem(), stagger: 0.05, duration: 0.35, ease: 'power2.in' },
