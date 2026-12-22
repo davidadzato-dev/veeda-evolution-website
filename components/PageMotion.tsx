@@ -219,21 +219,49 @@ export function PageMotion({ children }: { children: ReactNode }) {
               const shade = document.createElement('div'); shade.className = 'secShade'; sec.appendChild(shade);
               ScrollTrigger.create({ trigger: sec, start: 'bottom bottom', end: () => '+=' + innerHeight, pin: true, pinSpacing: false });
               gsap.timeline({ scrollTrigger: { trigger: sec, start: 'bottom bottom', end: () => '+=' + innerHeight, scrub: true } })
-                .to(sec, { scale: .9, ease: 'none', transformOrigin: '50% 100%' }, 0).to(shade, { opacity: .7, ease: 'none' }, 0);
+                .to(sec, { scale: .86, rotationX: 8, transformPerspective: 1800, transformOrigin: '50% 100%', ease: 'none' }, 0)
+                .to(shade, { opacity: .75, ease: 'none' }, 0);
             }
-            if (i > 0) {
+            if (i > 0 && !ownPin(secs[i - 1])) {
               const o = { p: 0 };
               const draw = () => {
-                const W = sec.offsetWidth, H = sec.offsetHeight, vh = innerHeight, ew = W * .46, eh = ew * .86, ex = (W - ew) / 2, ey = vh * .12, t = o.p;
+                const W = sec.offsetWidth, H = sec.offsetHeight, vh = innerHeight, t = o.p;
                 if (t >= .999) { sec.style.clipPath = ''; return; }
+                const top = sec.getBoundingClientRect().top;
+                const ew = W * (.3 + .2 * Math.min(1, t * 2)), eh = ew * .86, ex = (W - ew) / 2;
+                const ey = Math.max(0, vh / 2 - top - eh / 2);           // keep the E centred on screen
                 sec.style.clipPath = 'polygon(' + EP.map((e, k) => {
                   const x = ex + e[0] * ew, y = ey + e[1] * eh, X = RP[k][0] * W, Y = RP[k][1] * H;
                   return `${(x + (X - x) * t).toFixed(1)}px ${(y + (Y - y) * t).toFixed(1)}px`;
                 }).join(',') + ')';
               };
               draw();
-              gsap.to(o, { p: 1, ease: 'power2.in', onUpdate: draw, scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 8%', scrub: true, onRefresh: draw } });
+              gsap.to(o, { p: 1, ease: 'power2.in', onUpdate: draw, scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top top', scrub: true, onRefresh: draw } });
             }
+          });
+
+          // depth: the wallpaper rows slide sideways in opposite directions with the scroll
+          $$('.sec:not(.lp) > .wall, .sec:not(.lp) .wall').forEach(w => {
+            [...w.children].forEach((row, k) => gsap.fromTo(row, { x: (k % 2 ? -1 : 1) * 160 * rem() }, { x: (k % 2 ? 1 : -1) * 160 * rem(), ease: 'none', scrollTrigger: { trigger: w.closest('.sec')!, start: 'top bottom', end: 'bottom top', scrub: .4 } }));
+          });
+          // depth: blocks, badges and cards float at their own speeds (yPercent, so it never fights other motion)
+          $$('.chunk, .city, .prom, .glance, .office, .rider, .circ, .num').forEach((el, k) => {
+            if (el.closest('.lp,.hero,.svcPin,.typePin,.yearPin,.stackPin')) return;
+            const d = [14, -10, 22, -16, 8, 18][k % 6];
+            gsap.fromTo(el, { yPercent: d }, { yPercent: -d, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: .5 } });
+          });
+          // speed: big type leans with the scroll velocity and settles when you stop
+          const lean = $$('.mani .ln, .ol, .si, h2.unb, .w.hw, .type, .sec > .abs.unb.fs, .waveM');
+          if (lean.length) {
+            const setters = lean.map(el => gsap.quickTo(el, 'skewY', { duration: .5, ease: 'power3.out' }));
+            ScrollTrigger.create({ start: 0, end: 'max', onUpdate: st => { const v = gsap.utils.clamp(-7, 7, st.getVelocity() / -320); setters.forEach(f => f(v)); } });
+          }
+          // mouse depth on the photo and colour-block heroes
+          $$('.hero:not(.lp)').forEach(h => {
+            const layers: [HTMLElement, number][] = [[$('.wall', h), -.6], [$('.heroE', h) || $('.heroChunk', h), 1], ...$$('.hw, .flo, .badge', h).map((e, k) => [e, 1.6 + (k % 3) * .5] as [HTMLElement, number])].filter(l => l[0]) as [HTMLElement, number][];
+            const qs = layers.map(([e]) => [gsap.quickTo(e, 'xPercent', { duration: .9, ease: 'power3.out' }), gsap.quickTo(e, 'yPercent', { duration: .9, ease: 'power3.out' })]);
+            const mv = (e: MouseEvent) => { const r = h.getBoundingClientRect(); if (e.clientY > r.bottom) return; const nx = e.clientX / innerWidth - .5, ny = (e.clientY - r.top) / r.height - .5; layers.forEach(([, d], k) => { qs[k][0](-nx * d * 2.2); qs[k][1](-ny * d * 2.2); }); };
+            h.addEventListener('mousemove', mv);
           });
         }
         // both desktop and phones
