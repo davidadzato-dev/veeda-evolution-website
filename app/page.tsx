@@ -33,7 +33,7 @@ export default function Home() {
         </p>
         <Abs x={32} y={1130} fs={22} c={C.yellow} s={{ lineHeight: 1.2 }}>Since 2010, from Accra<br />to London to Abu Dhabi.</Abs>
         <Btn href="/about/" x={32} y={1230}>About us</Btn>
-        <Abs x={836} y={920} w={860} h={480} cls="reelTile" ph="zenith" m={{ mt: 12 }} />
+        <Abs x={836} y={920} w={860} h={480} cls="reelTile" ph="zenith" s={{ cursor: 'pointer' }} m={{ mt: 12 }} />
         <Abs x={836} y={1414} fs={22} c={C.yellow}>E-volution® Showreel</Abs>
       </Sec>
 

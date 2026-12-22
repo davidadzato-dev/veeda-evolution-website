@@ -9,6 +9,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { TLink, previewHref } from './TLink';
+import { ReelPlayer } from './ReelPlayer';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -224,6 +225,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <div id="swipe" className="E" aria-hidden />
       <div id="cur" ref={curRef} aria-hidden><img src="/assets/globe.png" alt="" /><span /></div>
+      <ReelPlayer />
       <main id="app">{children}</main>
     </>
   );

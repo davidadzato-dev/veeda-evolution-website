@@ -327,3 +327,30 @@ body.on-cream #hdr .home{background:var(--night);padding:8rem 18rem 8rem 10rem;c
 /* signature section transition */
 .secShade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:50}
 @media (min-width:768px){.sec{will-change:clip-path}}
+
+/* ===== showreel player ===== */
+.rp{position:fixed;inset:0;z-index:150;background:var(--night);visibility:hidden;clip-path:circle(0% at 50% 50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22rem}
+.rpFrame{position:relative;width:min(1400rem,92vw);aspect-ratio:16/9;max-height:76vh;overflow:hidden;background:#000}
+.rpFrame video{width:100%;height:100%;object-fit:cover;display:block}
+.rpShot{position:absolute;inset:0;overflow:hidden}
+.rpShot .ph{position:absolute;inset:0;filter:contrast(1.05)}
+.rpFrame .vf{z-index:5;border-color:var(--yellow)}
+.rpFrame .vf.tl{left:28rem;top:28rem}.rpFrame .vf.tr{right:28rem;top:28rem}.rpFrame .vf.bl{left:28rem;bottom:28rem}.rpFrame .vf.br{right:28rem;bottom:28rem}
+.rpRec{position:absolute;left:110rem;top:40rem;z-index:5;font-size:16rem;letter-spacing:.1em;color:var(--cream);display:flex;align-items:center;gap:10rem;text-shadow:0 2rem 8rem rgba(0,0,0,.6)}
+.rpDot{width:12rem;height:12rem;border-radius:50%;background:var(--orange);animation:rpBlink 1s steps(2) infinite}
+@keyframes rpBlink{50%{opacity:0}}
+.rpCap{position:absolute;left:60rem;bottom:56rem;z-index:5;color:var(--cream);text-shadow:0 3rem 16rem rgba(0,0,0,.7)}
+.rpCap b{display:block;font-family:Unb;font-weight:900;font-size:52rem;letter-spacing:-.02em;line-height:1}
+.rpCap span{display:block;margin-top:10rem;font-size:18rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.rpBar{width:min(1400rem,92vw);height:3rem;background:rgba(255,194,26,.25)}.rpBar i{display:block;height:100%;width:0;background:var(--yellow)}
+.rpRow{width:min(1400rem,92vw);display:flex;align-items:center;gap:30rem;color:var(--yellow)}
+.rpTitle{font-size:24rem}.rpNote{font-size:15rem;opacity:.6}
+.rpBtn{margin-left:auto}
+.rpClose{position:relative;width:90rem;height:64rem;background:var(--yellow);clip-path:polygon(0 0,72% 0,100% 45%,100% 100%,0 82%)}
+.rpClose i{position:absolute;left:30%;top:46%;width:40%;height:3rem;background:var(--night);transform:rotate(45deg)}.rpClose i+i{transform:rotate(-45deg)}
+@media (max-width:767px){
+  .rp{gap:12px}.rpFrame{width:100vw;max-height:none}.rpBar,.rpRow{width:100vw;padding:0 16px}
+  .rpCap{left:16px;bottom:16px}.rpCap b{font-size:22px}.rpCap span{font-size:11px}.rpRec{left:16px;top:12px;font-size:11px}
+  .rpRow{flex-wrap:wrap;gap:10px}.rpTitle{font-size:16px}.rpNote{font-size:11px;width:100%;order:3}
+  .rpClose{width:56px;height:40px}.rpClose i{height:2px}.rpFrame .vf{display:none}
+}
