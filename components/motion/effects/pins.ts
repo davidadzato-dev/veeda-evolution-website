@@ -91,7 +91,11 @@ export function eventsPin({ $, $$, rem }: MotionCtx) {
       list = $('.stack .in', sec);
     const photos = $$('.swap .ph', sec),
       frame = $('.swap', sec);
-    const details = [0, 1, 2].map(k => $('.d' + k, sec)),
+    // the detail fields shown under the photo (any of name / where / format; a missing one is skipped)
+    const fields = (['name', 'where', 'format'] as const)
+        .map((k, i) => [$('.d' + i, sec), k] as const)
+        .filter(([el]) => el),
+      details = fields.map(([el]) => el),
       caseLink = $('.dCase', sec);
     const u = rem(),
       n = items.length;
@@ -105,9 +109,14 @@ export function eventsPin({ $, $$, rem }: MotionCtx) {
         { rotation: -6 + (forward ? 3 : -3) },
         { rotation: a % 2 ? -3 : -6, duration: 0.7, ease: 'back.out(2)' },
       );
-      swapText(details, [item.dataset.name!, item.dataset.where!, item.dataset.format!], u, () => {
-        if (caseLink) caseLink.style.visibility = item.dataset.href ? 'visible' : 'hidden';
-      });
+      swapText(
+        details,
+        fields.map(([, k]) => item.dataset[k]!),
+        u,
+        () => {
+          if (caseLink) caseLink.style.visibility = item.dataset.href ? 'visible' : 'hidden';
+        },
+      );
     };
     const update = (p: number) => {
       gsap.set(list, { y: 590 * u - p * 150 * u * (n - 1) }); // 590: the sharp line sits under the photo
@@ -195,9 +204,11 @@ export function typesPin({ $, $$, rem }: MotionCtx) {
       );
       wipePhoto(photos, a, a > current);
       const t = types[a];
+      const values = [t.dataset.head!, t.dataset.name!, t.dataset.meta!, `(EVENTS BY TYPE)  0${a + 1} / 0${n}`];
+      // only the text fields the page actually shows
       swapText(
-        texts,
-        [t.dataset.head!, t.dataset.name!, t.dataset.meta!, `(EVENTS BY TYPE)  0${a + 1} / 0${n}`],
+        texts.filter(Boolean),
+        values.filter((_, k) => texts[k]),
         rem(),
       );
       current = a;

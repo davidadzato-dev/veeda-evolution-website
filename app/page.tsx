@@ -1,7 +1,7 @@
-import { Abs, C, Ph, Sec, T, Wall, Btn } from '@/components/ui/kit';
+import { Abs, C, Ph, Sec, T, Btn } from '@/components/ui/kit';
 import { Footer, Outline, Reel, Wave, WallSlogan } from '@/components/sections';
 import { LogoPlay } from '@/components/interactive/LogoPlay';
-import { Dots, ChunkDrips, EdgeDrips, Shard } from '@/components/patterns/Patterns';
+import { ChunkDrips, EdgeDrips, Shard } from '@/components/patterns/Patterns';
 import { PageMotion } from '@/components/motion/PageMotion';
 import { HOME_SERVICES, EVENTS } from '@/content/home';
 
@@ -91,18 +91,12 @@ export default function Home() {
 
       <Sec bg={C.forest} ch="What we do" h={1117}>
         <h2 className="sr">What we do</h2>
-        <Dots x={1330} y={600} c={C.green} grid />
         <Abs x={60} y={250} fs={150} c={C.green} cls="unb" s={{ lineHeight: 0.92 }} m={{ fs: 52 }}>
           WHAT
           <br className="dOnly" /> WE
         </Abs>
         <Abs r={32} y={236} fs={260} c={C.green} cls="unb" m={{ fs: 52 }}>
           DO
-        </Abs>
-        <Abs x={700} y={200} fs={15} c={C.green} s={{ opacity: 0.8 }}>
-          (01) four services,
-          <br />
-          all in house
         </Abs>
         <div className="dash deco" style={{ left: '700rem', top: '386rem', width: '440rem', height: '56rem' }} />
         <Abs
@@ -138,11 +132,6 @@ export default function Home() {
             ))}
           </div>
         </Abs>
-        <Abs x={700} y={560} fs={15} c={C.green} s={{ opacity: 0.8 }}>
-          (02) from Accra
-          <br />
-          to Abu Dhabi
-        </Abs>
         <Abs x={700} y={660} w={440} fs={20} c={C.green} s={{ textAlign: 'center', lineHeight: 1.25 }}>
           From conceptualisation to execution, we create and manage scripted and unscripted events.
         </Abs>
@@ -166,24 +155,10 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <Abs
-          x={809}
-          y={840}
-          w={110}
-          h={104}
-          cls="Eb"
-          fs={14}
-          c={C.forest}
-          s={{ background: C.green, padding: '42rem 0 0 14rem' }}
-          m={{ hide: true }}
-        >
-          Scroll
-        </Abs>
       </Sec>
 
       <Sec bg={C.forest} ch="Services" h={1000} cls="svcPin">
         <h2 className="sr">Our four services</h2>
-        <Shard h={1000} paths={[['M270 300 L570 90 L630 136 L332 358 Z', C.yellow]]} />
         <div
           className="abs E svM"
           style={{ left: '374rem', top: '170rem', width: '980rem', height: '680rem', background: C.orange }}
@@ -248,7 +223,6 @@ export default function Home() {
       </Sec>
 
       <Sec bg={C.night} ch="Our work" h={860}>
-        <Wall c={C.nightW} n={10} />
         <ChunkDrips c={C.orange} x={584} y={370} w={520} h={182} seed={3} />
         <Abs x={544} y={140} w={640} h={300} cls="Ew chunk" s={{ background: C.orange }} m={{ o: 0 }}>
           <T fs={64} c={C.night} cls="abs" s={{ position: 'absolute', left: '36rem', top: '26rem' }}>
@@ -262,17 +236,12 @@ export default function Home() {
           See our work
         </Btn>
         <Abs x={560} y={560} w={560} fs={26} c={C.orange} s={{ lineHeight: 1.18 }}>
-          Summits and conferences, awards nights, health walks and TV studios. Every room we have run, from Accra to
-          London to Abu Dhabi, in one place.
+          Every room we have run, from Accra to London to Abu Dhabi.
         </Abs>
       </Sec>
 
       {/* pinned: scroll through the events, the sharp one sets the photo and the details */}
       <Sec bg={C.night} ch="Our work" h={1117} cls="stackPin">
-        <Wall c={C.nightW} n={14} />
-        <Abs x={32} y={110} fs={18} c={C.orange} s={{ opacity: 0.7 }}>
-          [ every event ]
-        </Abs>
         <div className="abs stack" style={{ left: 0, top: 0, width: '100%', height: '1117rem', overflow: 'hidden' }}>
           <div className="in">
             {EVENTS.map(e => (
@@ -297,7 +266,6 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <Shard h={1117} paths={[['M450 70 L715 120 L480 260 Z', C.yellow]]} />
         <div
           className="abs tilt swap isPh"
           style={{
@@ -323,7 +291,7 @@ export default function Home() {
         <div
           className="abs details"
           style={{
-            left: '300rem',
+            left: '560rem',
             top: '850rem',
             display: 'flex',
             flexWrap: 'wrap',
@@ -331,7 +299,12 @@ export default function Home() {
             color: C.orange,
           }}
         >
-          {(['EVENT', 'WHERE', 'FORMAT'] as const).map((a, k) => (
+          {(
+            [
+              ['WHERE', 1],
+              ['FORMAT', 2],
+            ] as const
+          ).map(([a, k]) => (
             <div key={a}>
               <T fs={12} s={{ letterSpacing: '.14em', opacity: 0.6 }}>
                 {a}
@@ -359,7 +332,6 @@ export default function Home() {
 
       <Sec bg={C.cream} ch="Key facts" h={1500}>
         <EdgeDrips c={C.night} seed={4} />
-        <Dots x={990} y={600} c={C.orange} />
         <Abs x={240} y={140} w={560} h={480} cls="E chunk" s={{ background: C.orange }}>
           <T fs={62} c={C.night} cls="abs" s={{ position: 'absolute', left: '60rem', top: '110rem', lineHeight: 1.04 }}>
             Sixteen years,
@@ -370,7 +342,7 @@ export default function Home() {
           </T>
         </Abs>
         <Abs x={900} y={210} w={520} fs={28} c={C.night} s={{ lineHeight: 1.18 }}>
-          Founded in Accra, September 2010. FIFA, the African Union, AfDB and eleven more. Accra and Abu Dhabi.
+          FIFA, the African Union, AfDB and eleven more.
         </Abs>
         <Btn href="/about/" x={900} y={420} bg={C.night} c={C.cream}>
           About us
@@ -451,7 +423,6 @@ export default function Home() {
         bg={C.night}
         lines={['SUMMITS &', 'CONFERENCES', 'AWARDS NIGHTS', 'HEALTH WALKS', '& TV STUDIOS.']}
         col={C.yellow}
-        stripes="bl"
         size={124}
         ch="What we run"
         fill={2}
@@ -479,7 +450,6 @@ export default function Home() {
           <div style={{ position: 'absolute', inset: 0, background: C.green, mixBlendMode: 'multiply' }} />
           <div style={{ position: 'absolute', inset: 0, background: 'rgba(11,34,20,.35)' }} />
         </div>
-        <Dots x={1420} y={230} c={C.green} grid />
         <Abs
           x={540}
           y={1080}

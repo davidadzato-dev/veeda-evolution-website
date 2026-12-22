@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Abs, C, Hair, Sec, T, VF, Btn } from '@/components/ui/kit';
 import { Footer, HeroE, Outline } from '@/components/sections';
-import { Dots, ChunkDrips, EdgeDrips } from '@/components/patterns/Patterns';
+import { ChunkDrips, EdgeDrips } from '@/components/patterns/Patterns';
 import { PageMotion } from '@/components/motion/PageMotion';
 
 export const metadata: Metadata = {
@@ -101,7 +101,6 @@ export default function Case() {
       />
 
       <Sec bg={C.red} ch="From the room" h={1200} a={C.orange}>
-        <Dots x={40} y={60} c={C.yellow} />
         <Abs x={440} y={110} fs={20} c={C.orange} s={{ letterSpacing: '.06em' }}>
           ● REC 3i AFRICA SUMMIT, ACCRA 2026
         </Abs>

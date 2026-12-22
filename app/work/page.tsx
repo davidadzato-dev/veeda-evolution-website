@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Abs, C, Glow, Hair, Ph, Sec, T, Wall } from '@/components/ui/kit';
 import { Footer } from '@/components/sections';
-import { Dots, EdgeDrips, Shard } from '@/components/patterns/Patterns';
+import { EdgeDrips } from '@/components/patterns/Patterns';
 import { PageMotion } from '@/components/motion/PageMotion';
 import { TYPES, WORK, ROWS, FLO } from '@/content/work';
 import { SpinSeal } from '@/components/interactive/SpinSeal';
@@ -33,7 +33,6 @@ export default function Work() {
             <Ph img={p} />
           </div>
         ))}
-        <Shard h={1117} paths={[['M490 250 L770 205 L560 420 Z', C.yellow]]} />
         <Abs x={544} y={300} w={640} h={340} cls="Ew heroChunk chunk" s={{ background: C.orange }} m={{ mt: 20 }}>
           <h1
             className="fs abs"
@@ -73,7 +72,7 @@ export default function Work() {
           s={{ textAlign: 'center', lineHeight: 1.22 }}
           m={{ al: 'left' }}
         >
-          14 events, 2015 – 2026. Summits, awards, festivals, sport, broadcast and corporate.
+          14 events, 2015 – 2026.
         </Abs>
         <SpinSeal x={394} y={490} glow={C.orange} />
       </Sec>
@@ -107,13 +106,7 @@ export default function Work() {
             </div>
           ))}
         </div>
-        <Abs x={1000} y={180} fs={16} c={C.yellow} cls="tCount" s={{ letterSpacing: '.1em' }}>
-          (EVENTS BY TYPE) 01 / 06
-        </Abs>
-        <Abs x={1000} y={220} w={640} fs={56} c={C.yellow} cls="tHead" s={{ lineHeight: 1 }} as="h2">
-          {TYPES[0].head}
-        </Abs>
-        <Shard h={1117} paths={[['M930 760 L1086 682 L1034 760 L1125 754 L956 905 L995 806 Z', C.orange]]} />
+        <h2 className="sr">Events by type</h2>
         <div
           className="abs E tSwap isPh"
           style={{
@@ -143,9 +136,7 @@ export default function Work() {
         </Abs>
       </Sec>
 
-      <Sec bg={C.night} ch="Selected work" h={1900} a={C.orange}>
-        <Wall c={C.nightW} n={23} />
-        <Dots x={1150} y={470} c={C.green} />
+      <Sec bg={C.night} ch="Selected work" h={2020} a={C.orange}>
         <Abs x={544} y={140} w={640} h={300} cls="Ew chunk" s={{ background: C.orange }}>
           <T fs={60} c={C.night} cls="abs" s={{ position: 'absolute', left: '30rem', top: '26rem' }}>
             Fourteen events,
@@ -159,7 +150,7 @@ export default function Work() {
             const col = i % 3,
               row = Math.floor(i / 3),
               x = 40 + col * 560,
-              y = 560 + row * 620 + [30, -30, 10][col];
+              y = 680 + row * 620 + [30, -30, 10][col];
             const inner = (
               <>
                 <div

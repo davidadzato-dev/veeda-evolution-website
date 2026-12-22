@@ -5,7 +5,7 @@ import { PINNED, type MotionCtx } from '../utils';
 /** Work cards drift at three different speeds. */
 export function cardsParallax({ $$, rem }: MotionCtx) {
   $$('.card').forEach((card, i) => {
-    const d = (70 + (i % 3) * 70) * rem();
+    const d = (40 + (i % 3) * 40) * rem();
     gsap.fromTo(
       card,
       { y: d },
@@ -106,6 +106,8 @@ export function depthFloat({ $$ }: MotionCtx) {
   const speeds = [14, -10, 22, -16, 8, 18];
   $$('.chunk, .city, .prom, .glance, .office, .rider, .circ, .num').forEach((el, k) => {
     if (el.closest(`.lp,.hero,${PINNED}`)) return;
+    // a headline chunk above drifting cards stays put, so the cards never slide over its words
+    if (el.matches('.chunk') && el.closest('.sec')?.querySelector('.card')) return;
     const d = speeds[k % speeds.length];
     gsap.fromTo(
       el,

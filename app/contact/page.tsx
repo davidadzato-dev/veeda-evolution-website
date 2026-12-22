@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Abs, C, Glow, Orbit, Sec, T, Wall } from '@/components/ui/kit';
 import { Footer, Outline, Wave } from '@/components/sections';
-import { Dots, ChunkDrips, Shard } from '@/components/patterns/Patterns';
+import { ChunkDrips, Shard } from '@/components/patterns/Patterns';
 import { PageMotion } from '@/components/motion/PageMotion';
 import { SpinSeal } from '@/components/interactive/SpinSeal';
 import { BriefForm } from '@/components/interactive/BriefForm';
@@ -96,7 +96,6 @@ export default function Contact() {
       />
 
       <Sec bg={C.cream} ch="Send the brief" h={1300}>
-        <Dots x={470} y={800} c={C.orange} />
         <Abs x={60} y={170} w={520} h={600} cls="E chunk" s={{ background: C.orange }} m={{ o: 0 }}>
           <h2
             className="unb fs abs"

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { Abs, C, Glow, Orbit, Sec, T, Wall } from '@/components/ui/kit';
+import { Abs, C, Glow, Sec, T } from '@/components/ui/kit';
 import { Footer, WallSlogan } from '@/components/sections';
 import { LogoPlay } from '@/components/interactive/LogoPlay';
-import { Dots, Shard, Stripes } from '@/components/patterns/Patterns';
+import { Stripes } from '@/components/patterns/Patterns';
 import { PageMotion } from '@/components/motion/PageMotion';
 import { YEARS, CITIES, NUMBERS, PROMISES } from '@/content/about';
 
@@ -43,29 +43,14 @@ export default function About() {
         <Abs r={60} y={380} fs={190} c={C.yellow} cls="unb weR" m={{ fs: 56, o: 0 }}>
           ARE
         </Abs>
-        <Abs x={560} y={200} fs={15} c={C.yellow} s={{ opacity: 0.8 }} m={{ o: 1 }}>
-          (01) since 2010
-        </Abs>
-        <Abs x={1000} y={200} fs={15} c={C.yellow} s={{ opacity: 0.8 }} m={{ o: 1 }}>
-          (02) Accra · Abu Dhabi
-        </Abs>
         <Abs x={560} y={250} w={600} h={300} cls="E weP" ph="i3room" m={{ o: 2 }} />
         <Abs x={560} y={580} w={600} fs={22} c={C.yellow} cls="unb" s={{ lineHeight: 1.18 }} m={{ o: 3 }}>
           A GLOBAL MARKETING COMMUNICATIONS FIRM WITH FOOTPRINTS IN AFRICA, EUROPE, NORTH AMERICA AND THE MIDDLE EAST.
         </Abs>
-        <Abs x={560} y={820} w={600} fs={18} c={C.yellow} s={{ lineHeight: 1.25, opacity: 0.8 }} m={{ o: 4 }}>
-          From conceptualisation to execution, we create and manage scripted and unscripted events, with content that
-          excites.
-        </Abs>
       </Sec>
 
       <Sec bg={C.forest} ch="Since 2010" h={1117} cls="yearPin">
-        <Dots x={1330} y={120} c={C.green} />
-        <Wall c="#102D1B" n={16} size={92} />
         <Glow x={314} y={60} w={1100} h={760} c={C.green} o={0.22} />
-        <Abs x={60} y={110} fs={18} c={C.green} s={{ opacity: 0.8 }}>
-          [ since 2010 ]
-        </Abs>
         <div
           className="abs tilt ySwap isPh"
           style={{
@@ -128,7 +113,6 @@ export default function About() {
         >
           {[
             ['SEPTEMBER 2010', '01 laptop · 01 modem · 00 clients'],
-            ['WHERE', 'Osu Ring Way Estates, Accra'],
             ['FIRST CLIENTS', 'Daviva runway show, Holiday Inn · Brussels Airlines’ launch in Ghana'],
           ].map(([a, b]) => (
             <div key={a} style={{ width: '400rem', maxWidth: '100%' }}>
@@ -144,7 +128,6 @@ export default function About() {
       </Sec>
 
       <Sec bg={C.night} ch="On tour" h={1500} a={C.orange}>
-        <Wall c={C.nightW} n={18} />
         <Abs x={544} y={140} w={640} h={300} cls="Ew chunk" s={{ background: C.orange }}>
           <T fs={96} c={C.night} cls="abs" s={{ position: 'absolute', left: '36rem', top: '20rem' }}>
             On
@@ -164,9 +147,7 @@ export default function About() {
         >
           Footprints in Africa, Europe, North America and the Middle East.
         </Abs>
-        <Orbit x={-86} y={640} w={1900} h={560} rot={-4} c={C.orange} />
         <div className="abs cities" style={{ left: 0, top: 0, width: '100%', height: '100%' }}>
-          <Shard h={1500} paths={[['M830 660 L1070 600 L910 790 Z', C.yellow]]} />
           {CITIES.map(([n, c, p], i) => {
             const x = 40 + i * 420,
               y = 700 + (i % 2 ? 60 : 0),
@@ -212,34 +193,12 @@ export default function About() {
             );
           })}
         </div>
-        <div
-          className="abs unb ride"
-          style={{
-            left: '1500rem',
-            top: '600rem',
-            width: '170rem',
-            height: '170rem',
-            borderRadius: '50%',
-            background: C.yellow,
-            color: C.night,
-            fontSize: '22rem',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            textAlign: 'center',
-            lineHeight: 1.05,
-          }}
-        >
-          4<br />
-          REGIONS
-        </div>
       </Sec>
 
       <Sec bg={C.cream} ch="By the numbers" h={1240}>
         <h2 className="sr">By the numbers</h2>
-        <Dots x={1560} y={110} c={C.orange} />
         <div className="abs nums" style={{ left: 0, top: 0, width: '100%', height: '560rem' }}>
-          {NUMBERS.map(([n, l, c], i) => (
+          {NUMBERS.map(([n, l], i) => (
             <div
               key={l}
               className="num"
@@ -265,9 +224,6 @@ export default function About() {
               <T fs={16} s={{ letterSpacing: '.14em', marginTop: '10rem' }}>
                 {l}
               </T>
-              <T fs={20} s={{ lineHeight: 1.25, opacity: 0.85, marginTop: '12rem' }}>
-                {c}
-              </T>
             </div>
           ))}
         </div>
@@ -287,7 +243,6 @@ export default function About() {
                 padding: `40rem 36rem 0 ${i % 2 ? 110 : 36}rem`,
               }}
             >
-              <T fs={14} s={{ letterSpacing: '.1em' }}>{`Promise 0${i + 1}`}</T>
               <T fs={32} cls="unb" s={{ lineHeight: 1, marginTop: '16rem', width: '260rem' }}>
                 {n}
               </T>

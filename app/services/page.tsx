@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { C, Sec, T, VF } from '@/components/ui/kit';
 import { Footer, HeroE, Reel } from '@/components/sections';
-import { Dots, EdgeDrips } from '@/components/patterns/Patterns';
+import { EdgeDrips } from '@/components/patterns/Patterns';
 import { PageMotion } from '@/components/motion/PageMotion';
 import { SERVICES } from '@/content/services';
 import { TLink } from '@/components/ui/TLink';
@@ -40,22 +40,6 @@ export default function Services() {
         return (
           <Sec key={s.n} bg={s.bg} ch={s.name.charAt(0) + s.name.slice(1).toLowerCase()} h={1117} a={s.a} cls="svc">
             {i > 0 && s.bg === C.cream && <EdgeDrips c={SERVICES[i - 1].bg} seed={6} />}
-            {i === 1 && <Dots x={860} y={900} c={C.yellow} />}
-            <div
-              className="abs unb deco"
-              aria-hidden
-              style={{
-                ...(left ? { right: '40rem' } : { left: '40rem' }),
-                bottom: '20rem',
-                fontSize: '520rem',
-                lineHeight: 1,
-                color: 'transparent',
-                WebkitTextStroke: `2rem ${s.a}`,
-                opacity: 0.2,
-              }}
-            >
-              {s.n}
-            </div>
             <div
               className={`abs deco ${left ? 'E' : 'Ef'}`}
               style={{
@@ -81,14 +65,10 @@ export default function Services() {
               <div className="ph" style={{ backgroundImage: `url(/assets/${s.img}.jpg)` }} />
             </div>
             <VF x={ex - 24} y={146} w={808} h={748} c={s.a} />
-            <div className="cap deco" style={{ left: `${ex - 24}rem`, top: '112rem', color: s.a }}>
-              ● REC
-            </div>
             <div
               className="abs"
               style={{ left: `${tx}rem`, top: '200rem', width: '760rem', color: text, ['--o' as string]: 0 }}
             >
-              <T fs={18} s={{ letterSpacing: '.12em' }}>{`(${s.n})  SERVICE`}</T>
               <h2
                 className="unb fs"
                 style={{
@@ -97,7 +77,6 @@ export default function Services() {
                   ['--mfs' as string]: '34px',
                   lineHeight: 0.96,
                   letterSpacing: '-.03em',
-                  marginTop: '20rem',
                 }}
               >
                 {s.name}

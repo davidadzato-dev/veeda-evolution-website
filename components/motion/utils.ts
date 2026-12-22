@@ -45,13 +45,13 @@ export const E_SHAPES = {
   E2: 'polygon(0% 6%,10% 0%,100% 0%,100% 26%,86% 26%,86% 40%,97% 40%,97% 62%,86% 62%,86% 76%,100% 76%,100% 100%,8% 100%,0% 92%)',
 };
 
-/** In a scrolling list, the line at position `p` (0..1) is sharp and the others blur and fade with distance. */
+/** In a scrolling list, the line at position `p` (0..1) is sharp; the one above and below blur, the rest fade out. */
 export function focusLine(items: HTMLElement[], p: number) {
   const n = items.length;
   items.forEach((item, i) => {
     const distance = Math.abs(i - p * (n - 1));
     item.style.filter = `blur(${Math.min(distance * 5, 14)}px)`;
-    item.style.opacity = String(Math.max(1 - distance * 0.45, 0.25));
+    item.style.opacity = String(Math.max(0, 1 - distance * 0.55));
   });
 }
 
