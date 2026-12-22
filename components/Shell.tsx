@@ -128,6 +128,7 @@ export function Shell({ children }: { children: ReactNode }) {
       const t = e.target as HTMLElement;
       cur.classList.toggle('big', !!t.closest('.card,.cardlink,.heroE,.reelTile'));
       cur.classList.toggle('hide', !!t.closest('.lp .lpLogo,.lp .lpCard'));
+      cur.classList.toggle('dk', !!t.closest('.talk,.btn,.pill,.svM,[data-cream],#tabBtn,.prom,.badge,.glance,.office,.chunk'));
     };
     window.addEventListener('mousemove', mv);
     return () => { window.removeEventListener('mousemove', mv); document.body.classList.remove('cur-on'); };

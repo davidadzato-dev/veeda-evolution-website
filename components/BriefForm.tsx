@@ -31,7 +31,7 @@ export function BriefForm({ col }: { col: string }) {
         <span>TELL US ABOUT THE GOAL, THE GUESTS AND THE ROOM</span><textarea name="message" />
       </label>
       <button type="submit" className="btn sendBtn" style={{ position: 'absolute', left: '680rem', top: '1000rem', background: C.orange, color: C.night }} disabled={state === 'sending'}>Send the brief  →</button>
-      <p className="formMsg" role="status" style={{ position: 'absolute', left: '980rem', top: '1016rem', fontSize: '18rem', width: '600rem' }}>{msg}</p>
+      <p className="formMsg" role="status" style={{ position: 'absolute', left: '680rem', top: '1090rem', fontSize: '18rem', width: '900rem' }}>{msg}</p>
     </form>
   );
 }

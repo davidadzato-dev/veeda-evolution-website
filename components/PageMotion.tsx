@@ -25,7 +25,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
     const pg = ref.current!;
     const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = pg) => r.querySelector(s) as T;
     const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = pg) => [...r.querySelectorAll(s)] as T[];
-    const mob = innerWidth < 768, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let mob = innerWidth < 768; const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const rem = () => innerWidth / 1728;
     let ctx: gsap.Context | null = null; let cancelled = false;
 
@@ -36,7 +36,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
     };
 
     const init = () => {
-      if (cancelled) return;
+      if (cancelled) return; mob = innerWidth < 768;
       const D = window.__evoReady ? 0 : 4.3;
       ctx = gsap.context(() => {
         hdrSet($('.sec'));
@@ -62,7 +62,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
                 .to(nx, { opacity: 1, duration: .35 }, '>').to(l, { opacity: 0, duration: .01 }, '>')
                 .fromTo(he, { scaleX: .96, scaleY: 1.03 }, { scaleX: 1, scaleY: 1, duration: .4, ease: 'back.out(3)' }, '<-.3'); });
           }
-          gsap.from($$('.hw', h), { yPercent: 80, opacity: 0, stagger: .22, duration: .8, ease: 'power3.out', delay: .3 + D });
+          if ($$('.hw', h).length) gsap.from($$('.hw', h), { yPercent: 80, opacity: 0, stagger: .22, duration: .8, ease: 'power3.out', delay: .3 + D });
           if (he || chunk) gsap.from(he || chunk, { scale: .3, duration: 1.1, ease: 'back.out(1.6)', delay: D });
           const wall = $('.wall', h); if (wall && !mob) gsap.to(wall, { x: -220 * rem(), duration: 12, ease: 'none', repeat: -1, yoyo: true });
           const glow = $('.glow', h); if (glow) gsap.to(glow, { scale: 1.12, duration: 3, yoyo: true, repeat: -1, ease: 'sine.inOut' });
@@ -70,7 +70,8 @@ export function PageMotion({ children }: { children: ReactNode }) {
           if (!mob) {
             const out = gsap.timeline({ scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: .6 } });
             if (he) out.to(he, { rotationY: -34, x: -420 * rem(), z: -200, transformPerspective: 1600, ease: 'power1.in' }, 0);
-            out.to($$('.hw', h), { x: -700 * rem(), rotationY: -24, transformPerspective: 1600, stagger: .04, ease: 'power1.in' }, 0);
+            if ($$('.hw', h).length) out.to($$('.hw', h), { x: -700 * rem(), rotationY: -24, transformPerspective: 1600, stagger: .04, ease: 'power1.in' }, 0);
+            else if (chunk) out.to(chunk, { rotationY: -24, x: -300 * rem(), transformPerspective: 1600, ease: 'power1.in' }, 0);
           }
         });
         // manifesto: words light up as you read; on desktop each line tilts in and folds away
@@ -113,7 +114,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
             tl.to({}, { duration: .35 });
           });
           $$('.card').forEach((c, i) => { const d = (70 + (i % 3) * 70) * rem(); gsap.fromTo(c, { y: d }, { y: -d, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } }); });
-          $$('.fin').forEach(f => gsap.fromTo(f, { y: -380 * rem() }, { y: 0, ease: 'none', scrollTrigger: { trigger: f.parentNode as Element, start: 'top bottom', end: 'top top', scrub: true } }));
+          $$('.fin').forEach(f => gsap.fromTo(f, { y: -120 * rem() }, { y: 0, ease: 'none', scrollTrigger: { trigger: f.parentNode as Element, start: 'top bottom', end: 'top top', scrub: true } }));
           $$('.playb').forEach(b => gsap.to(b, { x: 520 * rem(), y: 40 * rem(), duration: 3, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
           $$('.rider').forEach((r, i) => gsap.to(r, { y: (i % 2 ? -24 : 24) * rem(), duration: 1.6 + i * .3, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
           $$('.ride').forEach(r => { const off = !!r.closest('[data-ch="Offices"]'); gsap.to(r, { x: off ? 0 : -1300 * rem(), y: off ? 520 * rem() : 0, duration: 3.5, yoyo: true, repeat: -1, ease: 'sine.inOut' }); });
@@ -159,9 +160,15 @@ export function PageMotion({ children }: { children: ReactNode }) {
     };
     pg.addEventListener('click', click);
     document.fonts.ready.then(() => requestAnimationFrame(init));
-    let w = innerWidth; const rs = () => { if ((innerWidth < 768) !== (w < 768)) location.reload(); w = innerWidth; };
+    // crossing the phone breakpoint reloads; any other width change rebuilds the motion at the new size
+    let w = innerWidth, timer = 0;
+    const rs = () => {
+      if ((innerWidth < 768) !== (w < 768)) { location.reload(); return; }
+      if (innerWidth === w) return; w = innerWidth;
+      clearTimeout(timer); timer = window.setTimeout(() => { const y = scrollY; ctx?.revert(); ctx = null; init(); window.__lenis?.scrollTo(y, { immediate: true, force: true }); }, 250);
+    };
     addEventListener('resize', rs);
-    return () => { cancelled = true; ctx?.revert(); pg.removeEventListener('click', click); removeEventListener('resize', rs); };
+    return () => { cancelled = true; clearTimeout(timer); ctx?.revert(); pg.removeEventListener('click', click); removeEventListener('resize', rs); };
   }, []);
   return <div ref={ref} className="page">{children}</div>;
 }

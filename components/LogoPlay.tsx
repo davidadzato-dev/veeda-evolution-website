@@ -74,9 +74,9 @@ export function LogoPlay({ ch, bg, wall, col, words, eyebrow, capL, capR, photos
       if (S.cd >= 0) { const c = cards[S.cd]; c.held = false; S.cd = -1; if (S.cmov < 8) toggle(); return; }
       if (S.drag) { S.drag = false; S.played = true; if (S.moved < 14) toggle(); }
     };
-    const pd = (e: PointerEvent) => { const [x, y] = toDesign(e); if (press(x, y, e.target)) { e.preventDefault(); (e.target as HTMLElement).setPointerCapture?.(e.pointerId); } };
+    const pd = (e: PointerEvent) => { const [x, y] = toDesign(e); if (press(x, y, e.target)) { e.preventDefault(); document.documentElement.classList.add('nosel'); (e.target as HTMLElement).setPointerCapture?.(e.pointerId); } };
     const pm = (e: PointerEvent) => { const [x, y] = toDesign(e); ptr.x = x; ptr.y = y; S.lastIn = S.t; };
-    const pu = () => release();
+    const pu = () => { document.documentElement.classList.remove('nosel'); release(); };
     const key = (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } if (e.key === 'ArrowRight') S.w += 600; if (e.key === 'ArrowLeft') S.w -= 600; };
     [logo, ...cardEls].forEach(el => el.addEventListener('pointerdown', pd));
     window.addEventListener('pointermove', pm); window.addEventListener('pointerup', pu); window.addEventListener('pointercancel', pu);

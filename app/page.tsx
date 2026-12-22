@@ -56,7 +56,7 @@ export default function Home() {
               <h3 className="abs unb svN fs" style={{ ...(i % 2 ? { left: `${374 + 980 * .2 + 30}rem` } : { right: `${1728 - 374 - 980 + 48}rem`, textAlign: 'right' }), top: '210rem', fontSize: '78rem', ['--fs' as string]: 78, ['--mfs' as string]: '30px', lineHeight: .92, color: C.night }}>{split(n)}</h3>
             </div>
             <div className="abs unb svNum fs" style={{ ...(i % 2 ? { left: '60rem' } : { right: '60rem' }), top: '640rem', fontSize: '150rem', ['--fs' as string]: 150, ['--mfs' as string]: '40px', color: col }}>{num}</div>
-            <div className="abs svD fs" style={{ ...(i % 2 ? { right: '60rem', textAlign: 'right' } : { left: '60rem' }), top: '880rem', width: '520rem', fontSize: '20rem', ['--fs' as string]: 20, lineHeight: 1.3, color: col }}>{d}</div>
+            <div className="abs svD fs" style={{ ...(i % 2 ? { right: '340rem', textAlign: 'right' } : { left: '60rem' }), top: '880rem', width: '520rem', fontSize: '20rem', ['--fs' as string]: 20, lineHeight: 1.3, color: col }}>{d}</div>
           </div>
         ))}
         <div className="abs svDots" style={{ left: 0, width: '100%', top: '960rem', textAlign: 'center', color: C.green }}>{[0, 1, 2, 3].map(i => <i key={i} className={i ? '' : 'on'} />)}</div>

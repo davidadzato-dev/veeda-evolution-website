@@ -271,3 +271,9 @@ body.on-cream #hdr .home{background:var(--night);padding:8rem 18rem 8rem 10rem;c
 #menu .close i{position:absolute;left:30%;top:42%;width:40%;height:3rem;background:var(--night);transform:rotate(45deg)}
 #menu .close i+i{transform:rotate(-45deg)}
 @media (max-width:767px){#menu .close i{height:2px}}
+
+/* desktop polish */
+.nosel,.nosel *{user-select:none!important;-webkit-user-select:none!important}
+.seal,.lp .lpLogo,.lp .lpCard{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.lp .lpLogo:focus-visible,.seal:focus-visible{outline:3rem dashed var(--yellow);outline-offset:14rem;border-radius:50%}
+#cur.dk{background:var(--night);color:var(--yellow)}
