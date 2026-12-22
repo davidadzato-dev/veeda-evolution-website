@@ -13,6 +13,13 @@ import { TLink, previewHref } from './TLink';
 gsap.registerPlugin(ScrollTrigger);
 
 const LINKS: [string, string][] = [['/', 'Home'], ['/about/', 'About us'], ['/services/', 'Services'], ['/work/', 'Work'], ['/contact/', 'Contact']];
+const MENU = [
+  { img: 'gubastage', col: '#FF6A00', line: 'From concept to show day.' },
+  { img: 'crew', col: '#FF6A00', line: 'Five people, one laptop, no clients.' },
+  { img: 'i3panel', col: '#4CCB6E', line: 'Four services, all in house.' },
+  { img: 'i3speaker', col: '#FFC21A', line: '14 events, 2015 to 2026.' },
+  { img: 'zenith', col: '#FFF3DC', line: 'Tell us about the room.' },
+];
 const rows = (n: number, rep = 6) => Array.from({ length: n }, (_, i) => (i % 2 ? 'VOLUTIONE-' : 'E-VOLUTION').repeat(rep));
 const rem = () => (window.innerWidth < 768 ? window.innerWidth / 700 : window.innerWidth / 1728);
 
@@ -110,41 +117,60 @@ export function Shell({ children }: { children: ReactNode }) {
     gsap.timeline().to('#swipe', { x: -2.6 * innerWidth, duration: .6, ease: 'power3.out', delay: .05 }).set('#swipe', { x: 0 });
   }, [path]);
 
-  // menu open / close
+  // menu: bursts open as a circle from the menu button; links stagger in
+  const [hov, setHov] = useState(0);
+  const pageIndex = Math.max(0, LINKS.findIndex(([h]) => h === path || (h !== '/' && path?.startsWith(h))));
   useEffect(() => {
-    const m = '#menu';
+    const m = '#menu', at = 'at calc(100% - 87rem) 69rem';
     if (menu) {
-      gsap.set(m, { visibility: 'visible' });
-      gsap.timeline().to(m, { x: 0, duration: .55, ease: 'power3.out' }).from('#menu .ml', { x: -500 * rem(), stagger: .07, duration: .55, ease: 'power3.out' }, '-=.3');
+      setHov(pageIndex);
+      gsap.set(m, { visibility: 'visible', x: 0 });
+      gsap.timeline()
+        .fromTo(m, { clipPath: `circle(0% ${at})` }, { clipPath: `circle(150% ${at})`, duration: .8, ease: 'power3.inOut' })
+        .from('#menu .ml', { yPercent: 110, opacity: 0, stagger: .06, duration: .6, ease: 'power3.out' }, .25)
+        .from('#menu .mPrev, #menu .mCap, #menu .mFoot, #menu .mTop', { y: 40 * rem(), opacity: 0, stagger: .06, duration: .6, ease: 'power3.out' }, .35);
       window.__lenis?.stop();
-    } else {
-      gsap.to(m, { x: '100%', duration: .5, ease: 'power3.in', onComplete: () => { gsap.set(m, { visibility: 'hidden' }); } });
-      gsap.set('#menu .hl', { scaleX: 0 });
+    } else if (document.querySelector(m)?.getAttribute('data-open')) {
+      gsap.to(m, { clipPath: `circle(0% ${at})`, duration: .55, ease: 'power3.in', onComplete: () => { gsap.set(m, { visibility: 'hidden' }); } });
       if (window.__evoReady) window.__lenis?.start();
     }
+    document.querySelector(m)?.setAttribute('data-open', menu ? '1' : '');
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
     window.addEventListener('keydown', esc); return () => window.removeEventListener('keydown', esc);
-  }, [menu]);
-  const hover = (e: React.MouseEvent<HTMLElement>) => {
-    const a = e.currentTarget; document.querySelectorAll('#menu .ml').forEach(x => x.classList.toggle('act', x === a));
-    const hl = document.querySelector('#menu .hl') as HTMLElement;
-    gsap.set(hl, { top: a.offsetTop - 8 * rem() }); gsap.fromTo(hl, { scaleX: 0 }, { scaleX: 1, duration: .35, ease: 'power3.out' });
-  };
+  }, [menu]); // eslint-disable-line react-hooks/exhaustive-deps
+  // the hovered link: highlight chunk slides to it in that page's colour, the photo wipes to that page
+  const prevHov = useRef(0);
+  useEffect(() => {
+    if (!menu) return;
+    const link = document.querySelectorAll<HTMLElement>('#menu .ml')[hov], hl = document.querySelector('#menu .hl') as HTMLElement;
+    if (link && hl) gsap.to(hl, { top: link.offsetTop - 6 * rem(), width: link.querySelector('.mt')!.getBoundingClientRect().width + 200 * rem(), backgroundColor: MENU[hov].col, duration: .45, ease: 'power3.out' });
+    const lay = document.querySelectorAll<HTMLElement>('#menu .mPrev .ph'), fwd = hov >= prevHov.current;
+    gsap.killTweensOf(lay);
+    lay.forEach((l, j) => { l.style.zIndex = j === hov ? '2' : '1'; if (j !== hov) gsap.to(l, { opacity: 0, duration: .3, delay: .2 }); });
+    if (lay[hov]) gsap.fromTo(lay[hov], { opacity: 1, clipPath: fwd ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)', scale: 1.15 }, { clipPath: 'inset(0% 0 0% 0)', scale: 1, duration: .6, ease: 'power3.out' });
+    gsap.fromTo('#menu .mCap', { y: 16 * rem(), opacity: 0 }, { y: 0, opacity: 1, duration: .4, ease: 'power3.out' });
+    prevHov.current = hov;
+  }, [hov, menu]);
 
-  // custom cursor (mouse only)
+  // cursor: the official globe follows the mouse, spinning with the movement; it grows with a tag over things to open
   useEffect(() => {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     document.body.classList.add('cur-on');
-    const cur = curRef.current!; const xTo = gsap.quickTo(cur, 'x', { duration: .25, ease: 'power3.out' }), yTo = gsap.quickTo(cur, 'y', { duration: .25, ease: 'power3.out' });
+    const cur = curRef.current!, img = cur.querySelector('img')!, tag = cur.querySelector('span')!;
+    const xTo = gsap.quickTo(cur, 'x', { duration: .22, ease: 'power3.out' }), yTo = gsap.quickTo(cur, 'y', { duration: .22, ease: 'power3.out' });
+    let lx = 0, rot = 0;
     const mv = (e: MouseEvent) => {
       xTo(e.clientX); yTo(e.clientY);
+      rot += (e.clientX - lx) * .6; lx = e.clientX; gsap.to(img, { rotation: rot, duration: .5, ease: 'power3.out', overwrite: 'auto' });
       const t = e.target as HTMLElement;
-      cur.classList.toggle('big', !!t.closest('.card,.cardlink,.heroE,.reelTile'));
+      const view = t.closest('.card,.cardlink,.heroE,.reelTile,.reelFull,.playb'), link = !view && t.closest('a,button,.seal');
+      cur.classList.toggle('big', !!view); cur.classList.toggle('lnk', !!link);
+      tag.textContent = t.closest('.playb') ? 'PLAY' : view ? 'VIEW' : '';
       cur.classList.toggle('hide', !!t.closest('.lp .lpLogo,.lp .lpCard'));
-      cur.classList.toggle('dk', !!t.closest('.talk,.btn,.pill,.svM,[data-cream],#tabBtn,.prom,.badge,.glance,.office,.chunk'));
     };
-    window.addEventListener('mousemove', mv);
-    return () => { window.removeEventListener('mousemove', mv); document.body.classList.remove('cur-on'); };
+    const down = () => gsap.to(img, { scale: .8, duration: .15 }), up = () => gsap.to(img, { scale: 1, duration: .3, ease: 'back.out(3)' });
+    window.addEventListener('mousemove', mv); window.addEventListener('mousedown', down); window.addEventListener('mouseup', up);
+    return () => { window.removeEventListener('mousemove', mv); window.removeEventListener('mousedown', down); window.removeEventListener('mouseup', up); document.body.classList.remove('cur-on'); };
   }, []);
 
   return (
@@ -175,25 +201,29 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <nav id="menu" aria-label="Main" aria-hidden={!menu}>
         <div className="wall" style={{ color: '#1d1714', top: '-10rem' }} aria-hidden>{rows(14).map((r, i) => <div key={i}>{r}</div>)}</div>
+        <div className="mTop"><img src="/assets/globe.png" alt="" /><img src="/assets/wordmark.png" alt="E-volution International" /></div>
         <button className="close" aria-label="Close menu" onClick={() => setMenu(false)}><i /><i /></button>
-        <div className="hl" />
+        <div className="hl Ew" />
         <div className="links">
           {LINKS.map(([href, label], i) => (
-            <TLink key={href} href={href} className="ml" style={{ top: `calc(${150 + i * 150}rem)` }}>
-              <span onMouseEnter={e => hover({ currentTarget: e.currentTarget.parentElement } as React.MouseEvent<HTMLElement>)}>{label}</span>
+            <TLink key={href} href={href} className={`ml ${hov === i ? 'act' : ''} ${pageIndex === i ? 'here' : ''}`} style={{ top: `${190 + i * 148}rem` }}>
+              <span className="mn" onMouseEnter={() => setHov(i)}>{`0${i + 1}`}</span>
+              <span className="mt" onMouseEnter={() => setHov(i)} onFocus={() => setHov(i)}>{label}</span>
             </TLink>
           ))}
         </div>
-        <div className="abs Ef mprev dOnly" style={{ left: '1120rem', top: '200rem', width: '520rem', height: '560rem', overflow: 'hidden' }}><div className="ph" style={{ backgroundImage: 'url(/assets/crew.jpg)' }} /></div>
-        <div className="mInfo">
-          <div className="info" style={{ left: '1120rem', top: '840rem' }}>Accra, Ghana<br /><a href="tel:+233544357800">+233 54 435 7800</a></div>
-          <div className="info" style={{ left: '1380rem', top: '840rem' }}>Abu Dhabi, UAE<br />E-volution International MENA</div>
-          <div className="info" style={{ left: '1120rem', top: '960rem' }}>Facebook &nbsp; X</div>
+        <div className="mPrev Ef">{MENU.map(m => <div key={m.img} className="ph" style={{ backgroundImage: `url(/assets/${m.img}.jpg)` }} />)}</div>
+        <div className="mCap" style={{ color: MENU[hov].col }}><b>{`0${hov + 1} / 05`}</b>{MENU[hov].line}</div>
+        <div className="mFoot">
+          <div className="info">Accra, Ghana<br /><a href="tel:+233544357800">+233 54 435 7800</a></div>
+          <div className="info">Abu Dhabi, UAE<br />E-volution International MENA</div>
+          <div className="info">Facebook &nbsp; X</div>
+          <TLink href="/contact/" className="btn mTalk">Let’s talk  →</TLink>
         </div>
       </nav>
 
       <div id="swipe" className="E" aria-hidden />
-      <div id="cur" className="Eb" ref={curRef} aria-hidden><span>View</span></div>
+      <div id="cur" ref={curRef} aria-hidden><img src="/assets/globe.png" alt="" /><span /></div>
       <main id="app">{children}</main>
     </>
   );
