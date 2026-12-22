@@ -132,14 +132,14 @@ export function PageMotion({ children }: { children: ReactNode }) {
               const nx = lay[a], it = items[a];
               gsap.killTweensOf(lay); lay.forEach((l, j) => { if (j !== a) gsap.to(l, { opacity: 0, duration: .35, delay: .15 }); l.style.zIndex = j === a ? '2' : '1'; });
               gsap.fromTo(nx, { opacity: 1, clipPath: fwd ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)', scale: 1.18 }, { clipPath: 'inset(0% 0 0% 0)', scale: 1, duration: .6, ease: 'power3.out' });
-              gsap.fromTo(tilt, { rotation: -9 + (fwd ? 4 : -4) }, { rotation: a % 2 ? -5 : -9, duration: .7, ease: 'back.out(2)' });
+              gsap.fromTo(tilt, { rotation: -6 + (fwd ? 3 : -3) }, { rotation: a % 2 ? -3 : -6, duration: .7, ease: 'back.out(2)' });
               const vals = [it.dataset.name!, it.dataset.where!, it.dataset.format!];
               gsap.timeline().to(d, { y: -14 * u, opacity: 0, duration: .15, stagger: .03 })
                 .add(() => { d.forEach((el, k) => { el.textContent = vals[k]; }); if (cs) cs.style.visibility = it.dataset.href ? 'visible' : 'hidden'; })
                 .fromTo(d, { y: 14 * u, opacity: 0 }, { y: 0, opacity: 1, duration: .3, stagger: .05, ease: 'power3.out' });
             };
             const upd = (p: number) => {
-              gsap.set(inn, { y: 485 * u - p * 150 * u * (n - 1) });
+              gsap.set(inn, { y: 590 * u - p * 150 * u * (n - 1) });
               items.forEach((it, i) => { const dd = Math.abs(i - p * (n - 1)); it.style.filter = `blur(${Math.min(dd * 5, 14)}px)`; it.style.opacity = String(Math.max(1 - dd * .45, .25)); });
               const a = Math.round(p * (n - 1)); if (a !== cur) { show(a, a > cur); cur = a; }
             };
@@ -214,6 +214,9 @@ export function PageMotion({ children }: { children: ReactNode }) {
           const RP = [[0, 0], [0, 0], [1, 0], [1, .3], [1, .3], [1, .42], [1, .42], [1, .6], [1, .6], [1, .72], [1, .72], [1, 1], [0, 1], [0, 1]];
           secs.forEach((sec, i) => {
             sec.style.zIndex = String(i + 1);
+            // pinned sections live inside a pin-spacer, which ScrollTrigger restyles: layer the wrapper too
+            const wrap = sec.parentElement;
+            if (wrap?.classList.contains('pin-spacer')) { wrap.style.position = 'relative'; wrap.style.zIndex = String(i + 1); }
             const next = secs[i + 1];
             if (next && !ownPin(sec)) {
               const shade = document.createElement('div'); shade.className = 'secShade'; sec.appendChild(shade);
@@ -254,7 +257,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
           const lean = $$('.mani .ln, .ol, .si, h2.unb, .w.hw, .type, .sec > .abs.unb.fs, .waveM');
           if (lean.length) {
             const setters = lean.map(el => gsap.quickTo(el, 'skewY', { duration: .5, ease: 'power3.out' }));
-            ScrollTrigger.create({ start: 0, end: 'max', onUpdate: st => { const v = gsap.utils.clamp(-7, 7, st.getVelocity() / -320); setters.forEach(f => f(v)); } });
+            ScrollTrigger.create({ start: 0, end: 'max', onUpdate: st => { const v = gsap.utils.clamp(-3.5, 3.5, st.getVelocity() / -600); setters.forEach(f => f(v)); } });
           }
           // mouse depth on the photo and colour-block heroes
           $$('.hero:not(.lp)').forEach(h => {

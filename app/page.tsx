@@ -88,10 +88,10 @@ export default function Home() {
         <div className="abs stack" style={{ left: 0, top: 0, width: '100%', height: '1117rem', overflow: 'hidden' }}>
           <div className="in">{EVENTS.map(e => <div key={e.name} className="unb si" data-name={e.name2} data-where={e.where} data-format={e.format} data-href={e.case} style={{ height: '150rem', lineHeight: '150rem', textAlign: 'center', fontSize: '84rem', letterSpacing: '-.02em', color: C.orange }}>{e.name}</div>)}</div>
         </div>
-        <div className="abs tilt swap isPh" style={{ left: '654rem', top: '410rem', width: '420rem', height: '300rem', overflow: 'hidden', transform: 'rotate(-9deg)', boxShadow: '0 30rem 50rem rgba(0,0,0,.5)', ['--ar' as string]: '420 / 300' }}>
+        <div className="abs tilt swap isPh" style={{ left: '524rem', top: '120rem', width: '680rem', height: '440rem', overflow: 'hidden', transform: 'rotate(-6deg)', boxShadow: '0 30rem 50rem rgba(0,0,0,.5)', ['--ar' as string]: '680 / 440' }}>
           {EVENTS.map((e, i) => <div key={e.img} className="ph" data-i={i} style={{ backgroundImage: `url(/assets/${e.img}.jpg)`, opacity: i ? 0 : 1 }} />)}
         </div>
-        <div className="abs details" style={{ left: '300rem', top: '960rem', display: 'flex', flexWrap: 'wrap', gap: '20rem 120rem', color: C.orange }}>
+        <div className="abs details" style={{ left: '300rem', top: '850rem', display: 'flex', flexWrap: 'wrap', gap: '20rem 120rem', color: C.orange }}>
           {(['EVENT', 'WHERE', 'FORMAT'] as const).map((a, k) => <div key={a}><T fs={12} s={{ letterSpacing: '.14em', opacity: .6 }}>{a}</T><T fs={18} cls={`d${k}`} s={{ marginTop: '8rem', minWidth: '240rem' }}>{[EVENTS[0].name2, EVENTS[0].where, EVENTS[0].format][k]}</T></div>)}
           <a href="/work/3i-africa-summit/" data-case="/work/3i-africa-summit/" className="cardlink dCase" style={{ visibility: 'hidden' }}><T fs={16} s={{ textDecoration: 'underline', marginTop: '20rem' }}>SEE THE CASE →</T></a>
         </div>
