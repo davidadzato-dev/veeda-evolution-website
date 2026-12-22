@@ -56,6 +56,9 @@ export function sectionTransitions({ $$, onRevert }: MotionCtx) {
       if (wrap?.classList.contains('pin-spacer')) {
         wrap.style.position = 'relative';
         wrap.style.zIndex = String(i + 1);
+        // the spacer itself must not catch clicks meant for the section sinking behind it; the section still does
+        wrap.style.pointerEvents = 'none';
+        sec.style.pointerEvents = 'auto';
       }
     });
   ScrollTrigger.addEventListener('refresh', layer);
