@@ -1,0 +1,200 @@
+/* Layout: sections, absolutely placed elements, E shapes, photos, wallpaper and glow.
+   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+
+/* sections + placement */
+.sec {
+  position: relative;
+  height: var(--h, 1117rem);
+  overflow: hidden;
+}
+.abs {
+  position: absolute;
+}
+.ph {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.ph.dim {
+  filter: brightness(0.72) contrast(1.1);
+}
+.mOnly {
+  display: none;
+}
+/* E family shapes (from the logo's E) */
+.E {
+  clip-path: polygon(
+    0 10%,
+    14% 0,
+    100% 0,
+    100% 30%,
+    84% 30%,
+    84% 42%,
+    95% 42%,
+    95% 60%,
+    84% 60%,
+    84% 72%,
+    100% 72%,
+    100% 100%,
+    12% 100%,
+    0 88%
+  );
+}
+.Ef {
+  clip-path: polygon(
+    100% 10%,
+    86% 0,
+    0 0,
+    0 30%,
+    16% 30%,
+    16% 42%,
+    5% 42%,
+    5% 60%,
+    16% 60%,
+    16% 72%,
+    0 72%,
+    0 100%,
+    88% 100%,
+    100% 88%
+  );
+}
+.Eb {
+  clip-path: polygon(
+    0 16%,
+    22% 0,
+    100% 0,
+    100% 32%,
+    58% 32%,
+    58% 44%,
+    86% 44%,
+    86% 58%,
+    58% 58%,
+    58% 70%,
+    100% 70%,
+    100% 100%,
+    18% 100%,
+    0 84%
+  );
+}
+.Ebf {
+  clip-path: polygon(
+    100% 16%,
+    78% 0,
+    0 0,
+    0 32%,
+    42% 32%,
+    42% 44%,
+    14% 44%,
+    14% 58%,
+    42% 58%,
+    42% 70%,
+    0 70%,
+    0 100%,
+    82% 100%,
+    100% 84%
+  );
+}
+.Ew {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 24%,
+    88% 24%,
+    88% 40%,
+    100% 40%,
+    100% 62%,
+    80% 100%,
+    0 100%,
+    0 64%,
+    10% 52%,
+    0 40%
+  );
+}
+/* wallpaper + glow */
+.wall {
+  position: absolute;
+  left: -20rem;
+  top: -10rem;
+  font-family: Unb;
+  font-weight: 900;
+  font-size: 92rem;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120rem);
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .dOnly,
+  .deco,
+  .mh,
+  .vf,
+  .oval,
+  .hair,
+  .glow,
+  .dash,
+  .svDots,
+  .rider,
+  .playb,
+  .ride {
+    display: none !important;
+  }
+  .mOnly {
+    display: block;
+  }
+  .sec {
+    height: auto;
+    padding: 88px 22px 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .sec > .wall {
+    opacity: 0.6;
+  }
+  .abs,
+  .sec .btn.abs {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: var(--mw, auto) !important;
+    height: auto !important;
+    max-width: 100%;
+    transform: none;
+    order: var(--o, 0);
+    text-align: var(--mal, left) !important;
+    margin-top: var(--mmt, 0) !important;
+  }
+  .abs.isPh {
+    width: var(--mw, 100%) !important;
+    aspect-ratio: var(--ar);
+    height: auto !important;
+    flex: none;
+  }
+  .ph {
+    position: absolute;
+    inset: 0;
+  }
+}
+@media (max-width: 767px) {
+  .sec .playb {
+    display: flex !important;
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 104px !important;
+    height: 104px !important;
+    font-size: 13px !important;
+    transform: none !important;
+  }
+}

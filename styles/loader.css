@@ -1,0 +1,145 @@
+/* First-visit loader.
+   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+
+/* loader */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  overflow: hidden;
+}
+#loader .lbg {
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+}
+#loader .lrows {
+  position: absolute;
+  left: -60rem;
+  top: -30rem;
+  font-family: Unb;
+  font-size: 150rem;
+  line-height: 0.88;
+  white-space: nowrap;
+  color: var(--redW);
+}
+#loader .lglow {
+  position: absolute;
+  left: 604rem;
+  top: 240rem;
+  width: 520rem;
+  height: 520rem;
+  border-radius: 50%;
+  background: var(--green);
+  filter: blur(140rem);
+  opacity: 0.3;
+}
+#loader .lframe {
+  position: absolute;
+  left: 714rem;
+  top: 369rem;
+  width: 300rem;
+  height: 262rem;
+  overflow: visible;
+}
+#loader .lframe path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+#loader .lg {
+  position: absolute;
+  left: 801rem;
+  top: 439rem;
+  width: 126rem;
+}
+#loader .lw {
+  position: absolute;
+  left: 702rem;
+  top: 654rem;
+  width: 325rem;
+}
+#loader .lsub {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: 694rem;
+  text-align: center;
+  font-size: 13rem;
+  letter-spacing: 0.14em;
+  color: var(--cream);
+}
+#loader .cnt {
+  position: absolute;
+  left: 32rem;
+  top: 871rem;
+  font-family: Unb;
+  font-size: 186rem;
+  line-height: 1;
+  color: var(--orange);
+}
+#loader .blinds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#loader .blinds i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(100% / 6 + 1px);
+  background: var(--orange);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+#loader .blinds i:nth-child(2) {
+  top: 16.666%;
+}
+#loader .blinds i:nth-child(3) {
+  top: 33.333%;
+}
+#loader .blinds i:nth-child(4) {
+  top: 50%;
+}
+#loader .blinds i:nth-child(5) {
+  top: 66.666%;
+}
+#loader .blinds i:nth-child(6) {
+  top: 83.333%;
+}
+@media (max-width: 767px) {
+  #loader .lrows {
+    font-size: 90px;
+  }
+  #loader .lframe {
+    left: calc(50% - 75px);
+    top: calc(50% - 120px);
+    width: 150px;
+    height: 131px;
+  }
+  #loader .lg {
+    left: calc(50% - 32px);
+    top: calc(50% - 86px);
+    width: 63px;
+  }
+  #loader .lw {
+    left: calc(50% - 90px);
+    top: calc(50% + 30px);
+    width: 180px;
+  }
+  #loader .lsub {
+    top: calc(50% + 62px);
+    font-size: 10px;
+  }
+  #loader .cnt {
+    left: 20px;
+    top: auto;
+    bottom: 24px;
+    font-size: 72px;
+  }
+  #loader .lglow {
+    left: calc(50% - 130px);
+    top: calc(50% - 170px);
+    width: 260px;
+    height: 260px;
+  }
+}

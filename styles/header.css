@@ -1,0 +1,109 @@
+/* Header: logo, menu button, tagline badge and chapter counter.
+   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+
+/* header, tag, counter */
+#hdr {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 110rem;
+  z-index: 60;
+  pointer-events: none;
+}
+#hdr .home {
+  position: absolute;
+  left: 24rem;
+  top: 16rem;
+  display: flex;
+  align-items: center;
+  gap: 12rem;
+  pointer-events: auto;
+}
+#hdr .glo {
+  width: 64rem;
+}
+#hdr .wm {
+  width: 300rem;
+}
+#tag {
+  position: fixed;
+  right: 32rem;
+  bottom: 24rem;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12rem;
+  color: var(--a);
+  font-size: 24rem;
+  line-height: 1.05;
+  transition: color 0.4s;
+  pointer-events: none;
+}
+#tag .bd {
+  width: 96rem;
+  height: 92rem;
+  background: var(--a);
+  transition: background 0.4s;
+}
+#counter {
+  position: fixed;
+  left: 6rem;
+  top: 50%;
+  z-index: 60;
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: left center;
+  font-size: 14rem;
+  letter-spacing: 0.12em;
+  color: var(--a);
+  white-space: nowrap;
+  transition: color 0.4s;
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  #hdr {
+    height: 64px;
+  }
+  #hdr .home {
+    left: 16px;
+    top: 12px;
+    gap: 8px;
+  }
+  #hdr .glo {
+    width: 38px;
+  }
+  #hdr .wm {
+    width: 150px;
+  }
+  #tag,
+  #counter,
+  #cur {
+    display: none;
+  }
+}
+/* keep the white wordmark readable over cream chapters */
+#hdr .home {
+  transition:
+    background 0.4s,
+    padding 0.4s;
+}
+body.on-cream #hdr .home {
+  background: var(--night);
+  padding: 8rem 18rem 8rem 10rem;
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 94% 100%, 0 100%);
+}
+@media (max-width: 767px) {
+  body.on-cream #hdr .home {
+    padding: 5px 12px 5px 6px;
+  }
+}
+/* header logo hides while scrolling down */
+#hdr .home {
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background 0.4s,
+    padding 0.4s;
+}
+#hdr .home.away {
+  transform: translateY(-160%);
+}

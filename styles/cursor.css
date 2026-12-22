@@ -1,0 +1,96 @@
+/* Custom cursor: the globe that follows the mouse.
+   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+
+@media (hover: hover) and (pointer: fine) {
+  body.cur-on,
+  body.cur-on a,
+  body.cur-on button {
+    cursor: none;
+  }
+}
+/* cursor */
+#cur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 52rem;
+  height: 46rem;
+  z-index: 200;
+  pointer-events: none;
+  background: var(--yellow);
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16rem;
+  color: var(--night);
+  opacity: 0;
+  transition:
+    width 0.3s,
+    height 0.3s;
+}
+body.cur-on #cur {
+  opacity: 1;
+}
+#cur span {
+  opacity: 0;
+}
+#cur.big {
+  width: 150rem;
+  height: 134rem;
+}
+#cur.big span {
+  opacity: 1;
+}
+#cur.hide {
+  opacity: 0 !important;
+}
+#cur.dk {
+  background: var(--night);
+  color: var(--yellow);
+}
+/* ===== cursor: the official globe ===== */
+#cur {
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  display: block;
+  transition: none;
+}
+#cur img {
+  display: block;
+  width: 34rem;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 6rem 10rem rgba(0, 0, 0, 0.45));
+  transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#cur span {
+  position: absolute;
+  left: 36rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  padding: 7rem 14rem 7rem 12rem;
+  background: var(--yellow);
+  color: var(--night);
+  font-size: 13rem;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  clip-path: polygon(0 0, 86% 0, 100% 40%, 100% 100%, 14% 100%, 0 60%);
+  transition:
+    opacity 0.2s,
+    left 0.3s;
+}
+#cur.lnk img {
+  width: 46rem;
+}
+#cur.big img {
+  width: 64rem;
+}
+#cur.big span {
+  opacity: 1;
+  left: 60rem;
+}
+#cur.hide {
+  opacity: 0 !important;
+}

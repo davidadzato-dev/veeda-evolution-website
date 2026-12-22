@@ -1,0 +1,42 @@
+/* Page swipe, card zoom and the section-to-section transition.
+   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+
+/* page swipe + shared-element zoom */
+#swipe {
+  position: fixed;
+  top: -20vh;
+  left: 100%;
+  width: 150vw;
+  height: 140vh;
+  background: var(--yellow);
+  z-index: 140;
+  pointer-events: none;
+}
+#zoom {
+  position: fixed;
+  z-index: 61;
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+.swap .ph {
+  will-change: clip-path, transform, opacity;
+}
+.tSwap .ph,
+.ySwap .ph {
+  will-change: clip-path, transform, opacity;
+}
+/* signature section transition */
+.secShade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+@media (min-width: 768px) {
+  .sec {
+    will-change: clip-path;
+  }
+}

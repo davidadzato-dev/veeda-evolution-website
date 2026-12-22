@@ -1,0 +1,543 @@
+/* Section pieces: manifesto, outlines, cards, pinned stories, footer and the rest.
+   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+
+:focus-visible {
+  outline: 3px dashed var(--yellow);
+  outline-offset: 4px;
+}
+.tab {
+  clip-path: polygon(0 0, 86% 0, 100% 40%, 100% 100%, 14% 100%, 0 60%);
+}
+/* type helpers */
+.w {
+  position: absolute;
+  font-size: 88rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.cap {
+  position: absolute;
+  font-size: 16rem;
+}
+.btn {
+  display: inline-block;
+  padding: 18rem 36rem;
+  font-size: 18rem;
+  color: var(--night);
+  background: var(--yellow);
+  clip-path: polygon(0 0, 86% 0, 100% 40%, 100% 100%, 14% 100%, 0 60%);
+  transition:
+    transform 0.3s,
+    background 0.3s;
+}
+.btn:hover {
+  transform: rotate(-4deg) scale(1.08);
+  background: var(--cream);
+}
+/* section bits */
+.wave {
+  position: absolute;
+  inset: 0;
+}
+.wave span {
+  position: absolute;
+  font-family: Unb;
+  font-size: 110rem;
+  display: block;
+}
+.ol {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-family: Unb;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.ol .o {
+  color: transparent;
+  -webkit-text-stroke: 2rem currentColor;
+}
+.ol .f {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  clip-path: inset(0 100% 0 0);
+}
+.hair {
+  position: absolute;
+  height: 1rem;
+  background: currentColor;
+  opacity: 0.35;
+}
+.marq {
+  position: absolute;
+  white-space: nowrap;
+  font-family: Unb;
+  font-size: 40rem;
+}
+.vf {
+  position: absolute;
+  width: 60rem;
+  height: 60rem;
+  border: 5rem solid var(--yellow);
+}
+.vf.tl {
+  border-right: 0;
+  border-bottom: 0;
+}
+.vf.tr {
+  border-left: 0;
+  border-bottom: 0;
+}
+.vf.bl {
+  border-right: 0;
+  border-top: 0;
+}
+.vf.br {
+  border-left: 0;
+  border-top: 0;
+}
+.pill {
+  display: inline-block;
+  margin: 0 12rem 14rem 0;
+  padding: 13rem 28rem;
+  font-size: 18rem;
+  clip-path: polygon(0 0, 86% 0, 100% 40%, 100% 100%, 14% 100%, 0 60%);
+}
+.dash {
+  position: absolute;
+  border: 2rem dashed var(--green);
+}
+.oval {
+  position: absolute;
+  border: 2rem solid currentColor;
+  border-radius: 50%;
+}
+.vlab {
+  position: absolute;
+  transform: rotate(-90deg);
+  font-size: 22rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.mani {
+  perspective: 1400px;
+}
+.mani .ln {
+  transform-origin: 50% 100%;
+  will-change: transform;
+  text-indent: 0;
+}
+.mani .ln:first-child {
+  text-indent: inherit;
+}
+.hero {
+  perspective: 1600px;
+}
+.svDots i {
+  display: inline-block;
+  width: 46rem;
+  height: 4rem;
+  margin: 0 6rem;
+  background: currentColor;
+  opacity: 0.25;
+  transition: opacity 0.3s;
+}
+.svDots i.on {
+  opacity: 1;
+}
+.field {
+  position: absolute;
+  display: block;
+}
+.field span {
+  display: block;
+  font-size: 14rem;
+  letter-spacing: 0.12em;
+}
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 40rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 2rem solid currentColor;
+  color: inherit;
+  font: inherit;
+  font-size: 24rem;
+  padding: 6rem 0;
+  outline: 0;
+  opacity: 0.9;
+}
+.field textarea {
+  border: 2rem solid currentColor;
+  margin-top: 14rem;
+  height: 200rem;
+  padding: 16rem;
+  resize: none;
+}
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--orange);
+}
+.card,
+.cardlink {
+  cursor: pointer;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+@media (max-width: 767px) {
+  .w,
+  .ol,
+  .marq,
+  .wall {
+    white-space: normal;
+  }
+  .w {
+    font-size: clamp(36px, 11vw, 52px) !important;
+  }
+  .btn {
+    padding: 14px 26px;
+    font-size: 15px;
+  }
+  .pill {
+    font-size: 13px;
+    padding: 10px 20px;
+    margin: 0 8px 10px 0;
+  }
+  /* section-specific phone layouts */
+  .wave {
+    position: relative;
+  }
+  .wave span {
+    display: none;
+  }
+  .waveM {
+    display: block;
+    font-family: Unb;
+    font-size: clamp(34px, 10.5vw, 50px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .ol {
+    position: relative !important;
+    top: auto !important;
+    font-size: clamp(28px, 9.4vw, 46px) !important;
+    white-space: normal;
+    text-align: left;
+  }
+  .olsec {
+    gap: 4px;
+  }
+  .svcPin .svM {
+    display: none;
+  }
+  .svcPin .svL {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    padding: 22px 0;
+    border-top: 1px solid currentColor;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .svcPin .svL .abs {
+    opacity: 1 !important;
+  }
+  .svcPin .svN {
+    color: inherit !important;
+  }
+  .stack,
+  .ystack {
+    position: relative !important;
+    height: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+  }
+  .stack .in,
+  .ystack .in {
+    transform: none !important;
+  }
+  .stack .si,
+  .ystack .si {
+    height: auto !important;
+    line-height: 1.1 !important;
+    font-size: clamp(26px, 8vw, 40px) !important;
+    text-align: left !important;
+    filter: none !important;
+    opacity: 1 !important;
+    padding: 4px 0;
+  }
+  .reelFull {
+    position: relative !important;
+    aspect-ratio: 16/10;
+    width: 100% !important;
+    height: auto !important;
+  }
+  .strip {
+    overflow: hidden;
+    width: calc(100% + 44px) !important;
+    margin-left: -22px;
+  }
+  .strip > div {
+    width: 150px !important;
+    height: 96px !important;
+  }
+  .svlist {
+    height: 180px !important;
+    width: 100% !important;
+  }
+  .marq {
+    position: relative !important;
+    font-size: 26px !important;
+    white-space: nowrap;
+  }
+  .clientsPh {
+    position: relative !important;
+    aspect-ratio: 4/3;
+    width: calc(100% + 44px) !important;
+    margin-left: -22px;
+    height: auto !important;
+  }
+  .chunk {
+    padding: 22px !important;
+    width: 100% !important;
+  }
+  .chunk .abs,
+  .chunk .fs {
+    position: relative !important;
+  }
+  .row {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: 52px 1fr;
+    gap: 2px 10px;
+    padding: 14px 0;
+    border-top: 1px solid currentColor;
+    width: 100% !important;
+    height: auto !important;
+  }
+  .row span {
+    position: static !important;
+    font-size: 14px !important;
+  }
+  .row span.rn {
+    font-size: 20px !important;
+    grid-column: 2;
+  }
+  .row span:nth-child(3),
+  .row span:nth-child(4) {
+    grid-column: 2;
+    opacity: 0.75;
+  }
+  .field {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+  }
+  .field span {
+    font-size: 12px;
+  }
+  .field input {
+    margin-top: 8px;
+    font-size: 17px;
+  }
+  .field textarea {
+    height: 140px;
+    font-size: 16px;
+  }
+  .vlab {
+    transform: none;
+    position: relative;
+  }
+  .fin {
+    position: relative !important;
+    inset: auto !important;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+  .cardGrid {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    width: 100%;
+  }
+  .card {
+    transform: none !important;
+  }
+  .player {
+    aspect-ratio: 16/10;
+  }
+}
+@media (max-width: 767px) {
+  .fglo {
+    width: 72px !important;
+  }
+  .fwm {
+    width: 100% !important;
+  }
+  .footer .fin {
+    padding-top: 0;
+  }
+  .svcPin .svL {
+    color: inherit;
+  }
+}
+@media (max-width: 767px) {
+  .mani {
+    text-indent: 0 !important;
+  }
+  .mani .ln:first-child {
+    text-indent: 0;
+  }
+  .circ {
+    aspect-ratio: 1;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 !important;
+  }
+}
+@media (max-width: 767px) {
+  .cities,
+  .nums,
+  .proms {
+    position: relative !important;
+    height: auto !important;
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .cityW,
+  .num,
+  .prom {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+  }
+  .city {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 380/420;
+  }
+  .city .fs {
+    left: 12px !important;
+    top: 40% !important;
+  }
+  .prom {
+    height: auto !important;
+    min-height: 230px;
+    padding: 18px 16px 20px !important;
+  }
+  .prom .fs {
+    width: auto !important;
+    margin-top: 8px !important;
+  }
+  .types .type {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+  }
+  .cardGrid .card {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+  }
+  .chaps {
+    display: flex;
+    gap: 14px;
+  }
+  .chaps .fs {
+    position: static !important;
+  }
+  .brief {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column;
+    gap: 18px;
+    height: auto !important;
+    width: 100% !important;
+  }
+  .brief .btn,
+  .formMsg {
+    position: static !important;
+    width: auto !important;
+    font-size: 14px !important;
+  }
+  .office {
+    min-height: 210px;
+  }
+  .player {
+    width: 100% !important;
+  }
+}
+@media (max-width: 767px) {
+  .chunk.E {
+    padding-right: 24% !important;
+  }
+  .chunk.Ef {
+    padding-left: 24% !important;
+  }
+  .chunk.Ew {
+    padding-right: 16% !important;
+  }
+  .more,
+  .caseRow {
+    width: 100%;
+  }
+  .types .type {
+    color: var(--yellow) !important;
+    opacity: 0.35 !important;
+  }
+  .types .type:first-child {
+    opacity: 1 !important;
+  }
+  .proms {
+    grid-template-columns: 1fr !important;
+  }
+  .prom.E {
+    padding-right: 28% !important;
+  }
+  .prom.Ef {
+    padding-left: 28% !important;
+  }
+  .prom {
+    min-height: 190px;
+  }
+}
+/* desktop polish */
+.nosel,
+.nosel * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+@media (max-width: 767px) {
+  .stackPin .swap .ph:not([data-i='0']) {
+    display: none;
+  }
+  .stackPin .details {
+    display: none !important;
+  }
+}
+@media (max-width: 767px) {
+  .tSwap .ph:not(:first-child),
+  .ySwap .ph:not(:first-child) {
+    display: none;
+  }
+  .yearPin .yCap {
+    display: none;
+  }
+}
