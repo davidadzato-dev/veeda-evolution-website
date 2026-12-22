@@ -304,8 +304,8 @@ export default function About() {
         c={C.night}
         shadow={C.orange}
         lines={[
-          { t: 'GO BIG', x: 60, y: 60, fs: 400 },
-          { t: 'OR GO HOME', x: 313, y: 430, fs: 400 },
+          { t: 'GO BIG', x: 60, y: 150, fs: 400 },
+          { t: 'OR GO HOME', x: 313, y: 540, fs: 400 },
         ]}
       />
       <Footer drips={C.yellow} />

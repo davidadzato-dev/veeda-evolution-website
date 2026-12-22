@@ -23,9 +23,14 @@
   width: 100%;
   z-index: 3;
 }
-.drips .d {
+.drips .d,
+.drips .long {
   transform-box: fill-box;
   transform-origin: 50% 0%;
+}
+.drips .drop {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
 }
 
 .shard,

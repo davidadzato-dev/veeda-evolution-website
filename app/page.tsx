@@ -507,7 +507,7 @@ export default function Home() {
         c="#FFFFFF"
         shadow="#B33A00"
         drips={C.night}
-        lines={[{ t: 'NO EXCUSES', x: -155, y: 250, fs: 560 }]}
+        lines={[{ t: 'NO EXCUSES', x: -155, y: 290, fs: 560 }]}
       />
       <Footer />
     </PageMotion>

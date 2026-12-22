@@ -28,7 +28,7 @@ import {
 } from './effects/parallax';
 import { desktopFloats, desktopFloatsLate, sharedEntrances, sharedLoops } from './effects/ambient';
 import { sectionTransitions } from './effects/sectionTransition';
-import { edgeDrips, patterns } from './effects/patterns';
+import { edgeDrips, patterns, wallSlogans } from './effects/patterns';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -82,6 +82,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
 
         sharedLoops(c);
         edgeDrips(c);
+        wallSlogans(c);
         outlineFill(c);
         sharedEntrances(c);
         trackChapters(c);

@@ -14,7 +14,7 @@ export function WallSlogan({
   shadow,
   ch,
   drips,
-  h = 900,
+  h = 1117,
 }: {
   lines: Line[];
   bg: string;

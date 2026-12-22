@@ -39,12 +39,22 @@ function dripPath([c, w, len]: Drip, top: number) {
 
 function DripSvg({ w, h, band, c, seed }: { w: number; h: number; band: number; c: string; seed: number }) {
   const drips = makeDrips(w, seed, h - band - 40);
+  // the longest drip keeps creeping, and now and then a drop falls off its tip (see effects/patterns.ts)
+  const longest = drips.reduce((best, d, i) => (d[2] > drips[best][2] ? i : best), 0);
+  const [lc, lw, ll] = drips[longest];
   return (
     <svg viewBox={`0 0 ${w} ${h}`} width="100%" height="100%" aria-hidden>
       {band > 0 && <rect className="band" x={0} y={0} width={w} height={band + 1} fill={c} />}
-      {drips.map((d, i) => (
-        <path key={i} className="d" d={dripPath(d, band)} fill={c} />
-      ))}
+      {drips.map((d, i) =>
+        i === longest ? (
+          <g key={i} className="long">
+            <path className="d" d={dripPath(d, band)} fill={c} />
+          </g>
+        ) : (
+          <path key={i} className="d" d={dripPath(d, band)} fill={c} />
+        ),
+      )}
+      <circle className="drop" cx={lc} cy={band + ll + lw * 0.45} r={lw * 0.42} fill={c} opacity={0} />
     </svg>
   );
 }
