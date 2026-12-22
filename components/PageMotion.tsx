@@ -146,13 +146,63 @@ export function PageMotion({ children }: { children: ReactNode }) {
             upd(0);
             ScrollTrigger.create({ trigger: sec, start: 'top top', end: '+=220%', pin: true, scrub: true, onUpdate: s => upd(s.progress) });
           });
-          $$('.ystack').forEach(st => stack(st, 170, 'top 30%', 'bottom 30%', 0, 0));
+          // shared: crossfade-wipe a stack of photo layers to index a
+          const wipe = (lay: HTMLElement[], a: number, fwd: boolean) => {
+            gsap.killTweensOf(lay); lay.forEach((l, j) => { l.style.zIndex = j === a ? '2' : '1'; if (j !== a) gsap.to(l, { opacity: 0, duration: .35, delay: .15 }); });
+            gsap.fromTo(lay[a], { opacity: 1, clipPath: fwd ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)', scale: 1.18 }, { clipPath: 'inset(0% 0 0% 0)', scale: 1, duration: .6, ease: 'power3.out' });
+          };
+          const swapText = (els: (HTMLElement | null)[], vals: string[]) => {
+            const e = els.filter(Boolean) as HTMLElement[];
+            gsap.timeline().to(e, { y: -14 * rem(), opacity: 0, duration: .15, stagger: .03 })
+              .add(() => e.forEach((el, k) => { el.textContent = vals[k]; }))
+              .fromTo(e, { y: 14 * rem(), opacity: 0 }, { y: 0, opacity: 1, duration: .3, stagger: .05, ease: 'power3.out' });
+          };
+          // About: the years roll through while the section is pinned; the photo and caption follow the sharp year
+          $$('.yearPin').forEach(sec => {
+            const st = $('.ystack', sec), items = $$('.si', st), inn = $('.in', st), lay = $$('.ySwap .ph', sec), cap = $('.yCap', sec), tilt = $('.ySwap', sec), n = items.length, u = rem(); let cur = 0;
+            const upd = (p: number) => {
+              gsap.set(inn, { y: 330 * u - p * 170 * u * (n - 1) });
+              items.forEach((it, i) => { const d = Math.abs(i - p * (n - 1)); it.style.filter = `blur(${Math.min(d * 5, 14)}px)`; it.style.opacity = String(Math.max(1 - d * .45, .25)); });
+              const a = Math.round(p * (n - 1));
+              if (a !== cur) { if (lay[a].style.backgroundImage !== lay[cur].style.backgroundImage) wipe(lay, a, a > cur); else { lay.forEach((l, j) => { l.style.opacity = j === a ? '1' : '0'; }); } gsap.fromTo(tilt, { rotation: -7 + (a > cur ? 4 : -4) }, { rotation: a % 2 ? -4 : -7, duration: .7, ease: 'back.out(2)' }); swapText([cap], [items[a].dataset.cap!]); cur = a; }
+            };
+            upd(0); ScrollTrigger.create({ trigger: sec, start: 'top top', end: '+=180%', pin: true, scrub: true, onUpdate: s => upd(s.progress) });
+          });
+          // Work: the highlight moves down the event types while pinned; photo, heading and event follow
+          $$('.typePin').forEach(sec => {
+            const types = $$('.type', sec), chunk = $('.typeChunk', sec), lay = $$('.tSwap .ph', sec), n = types.length; let cur = 0;
+            const upd = (p: number) => {
+              const a = Math.min(n - 1, Math.floor(p * n * .999));
+              if (a === cur) return;
+              gsap.to(chunk, { top: (156 + a * 130) * rem(), duration: .45, ease: 'power3.out' });
+              types.forEach((t, i) => gsap.to(t, { color: i === a ? '#120E0E' : '#FFC21A', opacity: i === a ? 1 : .28, x: i === a ? 18 * rem() : 0, duration: .35 }));
+              wipe(lay, a, a > cur);
+              const d = ['.tHead', '.tName', '.tMeta', '.tCount'].map(c => $(c, sec));
+              const it = types[a];
+              swapText(d, [it.dataset.head!, it.dataset.name!, it.dataset.meta!, `(EVENTS BY TYPE)  0${a + 1} / 0${n}`]);
+              cur = a;
+            };
+            ScrollTrigger.create({ trigger: sec, start: 'top top', end: '+=240%', pin: true, scrub: true, onUpdate: s => upd(s.progress) });
+          });
+          // photos drift inside their frames
+          $$('.isPh:not(.tSwap):not(.ySwap):not(.swap):not(.heroE):not(.player) > .ph, .cimg > .ph, .city > .ph').forEach(ph => {
+            gsap.set(ph, { scale: 1.16 });
+            gsap.fromTo(ph, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: ph.parentElement!, start: 'top bottom', end: 'bottom top', scrub: true } });
+          });
+          // big headings rise into place
+          $$('h2.unb, .sec > .abs.unb.fs').forEach(h => { if (h.closest('.hero,.svcPin,.typePin,.yearPin,.stackPin,.lp')) return; gsap.from(h, { yPercent: 40, opacity: 0, ease: 'none', scrollTrigger: { trigger: h, start: 'top 95%', end: 'top 65%', scrub: true } }); });
+          // services page: the photo slides in with the scroll, the outline number drifts
+          $$('.svc').forEach(sec => {
+            const ph = $('.svPh', sec), num = $('.deco.unb', sec), back = $('.deco.E, .deco.Ef', sec);
+            if (ph) gsap.fromTo(ph, { x: (ph.classList.contains('Ef') ? 260 : -260) * rem(), rotation: ph.classList.contains('Ef') ? 4 : -4 }, { x: 0, rotation: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 20%', scrub: .6 } });
+            if (back) gsap.fromTo(back, { x: (back.classList.contains('Ef') ? 400 : -400) * rem() }, { x: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 10%', scrub: .6 } });
+            if (num) gsap.fromTo(num, { yPercent: 30 }, { yPercent: -20, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
+          });
           $$('.weL').forEach(e => gsap.from(e, { x: -500 * rem(), duration: 1, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 85%' } }));
           $$('.weR').forEach(e => gsap.from(e, { x: 500 * rem(), duration: 1, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 85%' } }));
           $$('.flo').forEach((f, i) => gsap.to(f, { y: (i % 2 ? -26 : 26) * rem(), duration: 1.6 + i * .2, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
           $$('.badge').forEach((b, i) => gsap.to(b, { y: (i ? -24 : 24) * rem(), duration: 1.5, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
           $$('.follow').forEach(f => { const rowsL = $$('.row', f.closest('.sec')!); const tl = gsap.timeline({ repeat: -1 }); rowsL.forEach((r, i) => { tl.to(f, { y: i * 118 * rem(), duration: .5, ease: 'power3.inOut' }).add(() => rowsL.forEach((x, j) => { x.style.opacity = j === i ? '1' : '.55'; ($('.rn', x) as HTMLElement).style.fontFamily = j === i ? 'Unb' : ''; })).to({}, { duration: 1 }); }); });
-          $$('.svPh').forEach(p => gsap.from(p, { x: (p.classList.contains('Ef') ? 300 : -300) * rem(), opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: p, start: 'top 80%' } }));
         }
         // both desktop and phones
         $$('.svlist .in').forEach(l => gsap.fromTo(l, { y: 0 }, { y: () => -(l.firstElementChild as HTMLElement).offsetHeight * 4, duration: 6, ease: 'steps(4)', repeat: -1 }));

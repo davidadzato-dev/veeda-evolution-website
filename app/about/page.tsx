@@ -6,6 +6,13 @@ import { PageMotion } from '@/components/PageMotion';
 
 export const metadata: Metadata = { title: 'About us', description: 'Since September 2010: five people, one laptop, no clients. Now a marketing communications firm in Accra and Abu Dhabi.' };
 
+const YEARS = [
+  { y: '2010', img: 'crew', cap: 'Five people, one laptop, no clients.' },
+  { y: '2011', img: 'crew', cap: '2011 · details to confirm with E-volution.' },
+  { y: '2023', img: 'guba', cap: 'GUBA Awards, London.' },
+  { y: '2025', img: 'zenith', cap: 'Zenith Bank Health Walk, Accra.' },
+  { y: '2026', img: 'i3speaker', cap: '3i Africa Summit, AICC Accra.' },
+];
 const CITIES: [string, string, string][] = [['01  ACCRA', 'Home, since 2010', 'zenith'], ['02  ABU DHABI', 'E-volution International MENA', C.yellow], ['03  LONDON', 'GUBA Awards, 2023', 'guba'], ['04  DUBAI', 'Expo 2020 Dubai', C.green]];
 const NUMBERS: [string, string, string][] = [['16', 'YEARS', 'Years on the road, since September 2010.'], ['14', 'CLIENTS', 'Headline clients, from FIFA to the African Union.'], ['2', 'OFFICES', 'Accra and Abu Dhabi.'], ['4', 'REGIONS', 'Africa, Europe, North America and the Middle East.']];
 const PROMISES: [string, string, string, string][] = [['CREATIVITY', 'Original content, and new ways to make everyday work better.', C.orange, C.night], ['BRAND FIRST', 'Your brand leads every decision, so the results are strong.', C.yellow, C.night], ['INTEGRITY', 'Without them the work is worthless. We deliver what we agree.', C.green, C.night], ['BEYOND THE BOX', 'We go past the minimum most agencies settle for.', C.night, C.cream]];
@@ -28,16 +35,19 @@ export default function About() {
         <Abs x={560} y={820} w={600} fs={18} c={C.yellow} s={{ lineHeight: 1.25, opacity: .8 }} m={{ o: 4 }}>From conceptualisation to execution, we create and manage scripted and unscripted events, with content that excites.</Abs>
       </Sec>
 
-      <Sec bg={C.forest} ch="Since 2010" h={1300}>
-        <Wall c="#102D1B" n={18} size={92} />
-        <Glow x={314} y={90} w={1100} h={760} c={C.green} o={.22} />
-        <Abs x={60} y={170} fs={18} c={C.green} s={{ opacity: .8 }}>[ since 2010 ]</Abs>
-        <Abs x={464} y={190} w={800} h={560} rot={-7} cls="tilt" ph="crew" s={{ boxShadow: '0 30rem 50rem rgba(0,0,0,.5)' }} m={{ o: 1 }} />
-        <div className="abs ystack" style={{ left: 0, top: '280rem', width: '100%', height: '880rem', overflow: 'hidden', ['--o' as string]: 2 }}>
-          <div className="in">{['2010', '2011', '2023', '2025', '2026'].map(y => <div key={y} className="unb si" style={{ height: '170rem', lineHeight: '170rem', textAlign: 'center', fontSize: '150rem', color: C.green }}>{y}</div>)}</div>
+      <Sec bg={C.forest} ch="Since 2010" h={1117} cls="yearPin">
+        <Wall c="#102D1B" n={16} size={92} />
+        <Glow x={314} y={60} w={1100} h={760} c={C.green} o={.22} />
+        <Abs x={60} y={110} fs={18} c={C.green} s={{ opacity: .8 }}>[ since 2010 ]</Abs>
+        <div className="abs tilt ySwap isPh" style={{ left: '464rem', top: '150rem', width: '800rem', height: '560rem', overflow: 'hidden', transform: 'rotate(-7deg)', boxShadow: '0 30rem 50rem rgba(0,0,0,.5)', ['--ar' as string]: '800 / 560', ['--o' as string]: 1 }}>
+          {YEARS.map((y, i) => <div key={y.y} className="ph" style={{ backgroundImage: `url(/assets/${y.img}.jpg)`, opacity: i ? 0 : 1 }} />)}
         </div>
-        <div className="abs" style={{ left: '200rem', top: '1030rem', display: 'flex', flexWrap: 'wrap', gap: '16rem 80rem', color: C.green, ['--o' as string]: 3 }}>
-          {[['SEPTEMBER', '01 laptop · 01 modem · 00 clients'], ['WHERE', 'Osu Ring Way Estates, Accra'], ['FIRST CLIENTS', 'Daviva runway show, Holiday Inn · Brussels Airlines’ launch in Ghana']].map(([a, b]) => (
+        <div className="abs ystack" style={{ left: 0, top: 0, width: '100%', height: '1117rem', overflow: 'hidden', ['--o' as string]: 2 }}>
+          <div className="in">{YEARS.map(y => <div key={y.y} className="unb si" data-cap={y.cap} style={{ height: '170rem', lineHeight: '170rem', textAlign: 'center', fontSize: '150rem', color: C.green }}>{y.y}</div>)}</div>
+        </div>
+        <Abs x={464} y={790} w={800} fs={26} c={C.green} cls="yCap" s={{ textAlign: 'center' }} m={{ o: 3 }}>{YEARS[0].cap}</Abs>
+        <div className="abs" style={{ left: '200rem', top: '930rem', display: 'flex', flexWrap: 'wrap', gap: '16rem 80rem', color: C.green, ['--o' as string]: 4 }}>
+          {[['SEPTEMBER 2010', '01 laptop · 01 modem · 00 clients'], ['WHERE', 'Osu Ring Way Estates, Accra'], ['FIRST CLIENTS', 'Daviva runway show, Holiday Inn · Brussels Airlines’ launch in Ghana']].map(([a, b]) => (
             <div key={a} style={{ width: '400rem', maxWidth: '100%' }}><T fs={12} s={{ letterSpacing: '.14em', opacity: .7 }}>{a}</T><T fs={18} s={{ lineHeight: 1.25, marginTop: '6rem' }}>{b}</T></div>
           ))}
         </div>

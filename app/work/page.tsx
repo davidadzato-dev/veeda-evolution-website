@@ -7,6 +7,14 @@ import { SpinSeal } from '@/components/SpinSeal';
 export const metadata: Metadata = { title: 'Work', description: '14 events, 2015 to 2026. Summits, awards, festivals, sport, broadcast and corporate.' };
 
 const CASE = '/work/3i-africa-summit/';
+const TYPES = [
+  { t: 'SUMMITS', head: 'Summits & conferences.', img: 'i3speaker', name: '3i AFRICA SUMMIT', meta: 'KEYNOTES & PANELS  ·  ACCRA  ·  2026' },
+  { t: 'AWARDS', head: 'Awards nights.', img: 'guba', name: 'GUBA AWARDS', meta: 'AWARDS NIGHT  ·  LONDON  ·  2023' },
+  { t: 'FESTIVALS', head: 'Festivals.', img: 'eatghana', name: 'EAT GHANA', meta: 'DETAILS TO CONFIRM' },
+  { t: 'SPORT', head: 'Sport and health walks.', img: 'zenith', name: 'ZENITH BANK HEALTH WALK', meta: 'HEALTH WALK  ·  ACCRA  ·  2025' },
+  { t: 'BROADCAST', head: 'Broadcast.', img: 'vodafone', name: 'VODAFONE HEALTHLINE', meta: 'TV PROGRAMME' },
+  { t: 'CORPORATE', head: 'Corporate.', img: 'cocacola', name: 'COCA-COLA ECCBC', meta: 'LEADERSHIP MEETING  ·  2026' },
+];
 const WORK: [string, string, string, string | null][] = [
   ['GUBA Awards', 'Awards night · London · 2023', 'guba', null], ['3i Africa Summit', 'Keynotes & panels · Accra · 2026', 'i3speaker', CASE],
   ['Zenith Bank Health Walk', 'Health walk · Accra · 2025', 'zenith', null], ['Intercem Africa', 'Conference · Ghana · 2026', 'intercem', null],
@@ -30,16 +38,18 @@ export default function Work() {
         <SpinSeal x={394} y={490} glow={C.orange} />
       </Sec>
 
-      <Sec bg={C.night} ch="Events by type" h={1117}>
-        <div className="abs Ew typeChunk deco" style={{ left: '40rem', top: '156rem', width: '620rem', height: '120rem', background: C.yellow }} />
+      <Sec bg={C.night} ch="Events by type" h={1117} cls="typePin">
+        <div className="abs Ew typeChunk deco" style={{ left: '40rem', top: '156rem', width: '840rem', height: '120rem', background: C.yellow }} />
         <div className="abs types" style={{ left: 0, top: 0, ['--o' as string]: 1 }}>
-          {['SUMMITS', 'AWARDS', 'FESTIVALS', 'SPORT', 'BROADCAST', 'CORPORATE'].map((t, i) => <div key={t} className="unb type fs" style={{ position: 'absolute', left: '72rem', top: `${170 + i * 130}rem`, fontSize: '84rem', ['--fs' as string]: 84, ['--mfs' as string]: '30px', letterSpacing: '-.03em', color: i ? C.yellow : C.night, opacity: i ? .28 : 1 }}>{t}</div>)}
+          {TYPES.map((t, i) => <div key={t.t} className="unb type fs" data-head={t.head} data-name={t.name} data-meta={t.meta} style={{ position: 'absolute', left: '72rem', top: `${170 + i * 130}rem`, fontSize: '84rem', ['--fs' as string]: 84, ['--mfs' as string]: '30px', letterSpacing: '-.03em', color: i ? C.yellow : C.night, opacity: i ? .28 : 1 }}>{t.t}</div>)}
         </div>
-        <Abs x={1000} y={180} fs={16} c={C.yellow} s={{ letterSpacing: '.1em' }}>(EVENTS BY TYPE)  01 / 06</Abs>
-        <Abs x={1000} y={220} w={640} fs={56} c={C.yellow} s={{ lineHeight: 1 }} as="h2">Summits &amp; conferences.</Abs>
-        <Abs x={1000} y={400} w={640} h={440} rot={-3} cls="E" ph="i3speaker" m={{ o: 2 }} />
-        <Abs x={1000} y={880} fs={24} c={C.yellow} cls="unb" m={{ o: 3 }}>3i AFRICA SUMMIT</Abs>
-        <Abs x={1000} y={918} fs={16} c={C.yellow} s={{ letterSpacing: '.1em', opacity: .8 }} m={{ o: 3 }}>KEYNOTES &amp; PANELS  ·  ACCRA  ·  2026</Abs>
+        <Abs x={1000} y={180} fs={16} c={C.yellow} cls="tCount" s={{ letterSpacing: '.1em' }}>(EVENTS BY TYPE)  01 / 06</Abs>
+        <Abs x={1000} y={220} w={640} fs={56} c={C.yellow} cls="tHead" s={{ lineHeight: 1 }} as="h2">{TYPES[0].head}</Abs>
+        <div className="abs E tSwap isPh" style={{ left: '1000rem', top: '400rem', width: '640rem', height: '440rem', overflow: 'hidden', transform: 'rotate(-3deg)', ['--ar' as string]: '640 / 440', ['--o' as string]: 2 }}>
+          {TYPES.map((t, i) => <div key={t.img} className="ph" style={{ backgroundImage: `url(/assets/${t.img}.jpg)`, opacity: i ? 0 : 1 }} />)}
+        </div>
+        <Abs x={1000} y={880} fs={24} c={C.yellow} cls="unb tName" m={{ o: 3 }}>{TYPES[0].name}</Abs>
+        <Abs x={1000} y={918} fs={16} c={C.yellow} cls="tMeta" s={{ letterSpacing: '.1em', opacity: .8 }} m={{ o: 3 }}>{TYPES[0].meta}</Abs>
       </Sec>
 
       <Sec bg={C.night} ch="Selected work" h={1900} a={C.orange}>

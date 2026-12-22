@@ -321,3 +321,5 @@ body.on-cream #hdr .home{background:var(--night);padding:8rem 18rem 8rem 10rem;c
   #menu .mFoot .info{font-size:14px}#menu .mFoot .mTalk{margin-left:0;font-size:15px;padding:14px 26px}
 }
 #menu .hl{transform:none!important;transform-origin:left}
+.tSwap .ph,.ySwap .ph{will-change:clip-path,transform,opacity}
+@media (max-width:767px){.tSwap .ph:not(:first-child),.ySwap .ph:not(:first-child){display:none}.yearPin .yCap{display:none}}
