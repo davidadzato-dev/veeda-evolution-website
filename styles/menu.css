@@ -28,6 +28,8 @@
 }
 /* menu */
 #menu {
+  /* menu unit: one design pixel, shrunk on short (wide) screens so the links never reach the contact row at the bottom */
+  --mu: min(1rem, calc((100vh - 130rem) / 920));
   position: fixed;
   inset: 0;
   z-index: 120;
@@ -164,9 +166,9 @@
 #menu .hl {
   position: absolute;
   left: 40rem;
-  top: 190rem;
+  top: calc(190 * var(--mu));
   width: 700rem;
-  height: 136rem;
+  height: calc(136 * var(--mu));
   background: var(--orange);
   z-index: 1;
 }
@@ -187,10 +189,10 @@
   color: var(--yellow);
   opacity: 0.6;
   width: 40rem;
-  transform: translateY(-70rem);
+  transform: translateY(calc(-70 * var(--mu)));
 }
 #menu .ml .mt {
-  font-size: 124rem;
+  font-size: calc(124 * var(--mu));
   letter-spacing: -0.035em;
   color: var(--yellow);
   opacity: 0.32;
@@ -223,9 +225,9 @@
 #menu .mPrev {
   position: absolute;
   left: 1060rem;
-  top: 190rem;
+  top: calc(190 * var(--mu));
   width: 600rem;
-  height: 620rem;
+  height: calc(620 * var(--mu));
   overflow: hidden;
   box-shadow: 0 40rem 60rem rgba(0, 0, 0, 0.5);
 }
@@ -238,7 +240,7 @@
 #menu .mCap {
   position: absolute;
   left: 1060rem;
-  top: 840rem;
+  top: calc(840 * var(--mu));
   width: 600rem;
   font-size: 34rem;
   line-height: 1.1;

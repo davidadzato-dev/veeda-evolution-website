@@ -112,7 +112,7 @@ export function Menu({ open, onClose, path }: { open: boolean; onClose: () => vo
             key={href}
             href={href}
             className={`ml ${hov === i ? 'act' : ''} ${pageIndex === i ? 'here' : ''}`}
-            style={{ top: `${190 + i * 148}rem` }}
+            style={{ top: `calc(var(--mu) * ${190 + i * 148})` }}
           >
             <span className="mn" onMouseEnter={() => setHov(i)}>{`0${i + 1}`}</span>
             <span className="mt" onMouseEnter={() => setHov(i)} onFocus={() => setHov(i)}>
