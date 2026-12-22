@@ -38,6 +38,19 @@ export function Shell({ children }: { children: ReactNode }) {
     return () => { gsap.ticker.remove(tick); lenis.destroy(); window.__lenis = undefined; };
   }, []);
 
+  // header: the logo slides away while scrolling down and comes back on any scroll up (the menu button stays)
+  useEffect(() => {
+    const home = document.querySelector('#hdr .home') as HTMLElement; let last = scrollY;
+    const on = () => {
+      const y = scrollY, d = y - last; last = y;
+      if (y < 140) home.classList.remove('away');
+      else if (d > 4) home.classList.add('away');
+      else if (d < -4) home.classList.remove('away');
+    };
+    addEventListener('scroll', on, { passive: true });
+    return () => removeEventListener('scroll', on);
+  }, []);
+
   // loader: once per browser session
   useEffect(() => {
     const seen = sessionStorage.getItem('evo-loaded');

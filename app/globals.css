@@ -277,3 +277,7 @@ body.on-cream #hdr .home{background:var(--night);padding:8rem 18rem 8rem 10rem;c
 .seal,.lp .lpLogo,.lp .lpCard{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 .lp .lpLogo:focus-visible,.seal:focus-visible{outline:3rem dashed var(--yellow);outline-offset:14rem;border-radius:50%}
 #cur.dk{background:var(--night);color:var(--yellow)}
+
+/* header logo hides while scrolling down */
+#hdr .home{transition:transform .45s cubic-bezier(.2,.7,.2,1),background .4s,padding .4s}
+#hdr .home.away{transform:translateY(-160%)}
