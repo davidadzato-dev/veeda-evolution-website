@@ -37,8 +37,15 @@
   color: var(--a);
   font-size: 24rem;
   line-height: 1.05;
-  transition: color 0.4s;
+  transition:
+    color 0.4s,
+    opacity 0.4s,
+    transform 0.4s;
   pointer-events: none;
+}
+body.tag-off #tag {
+  opacity: 0;
+  transform: translateY(20rem);
 }
 #tag .bd {
   width: 96rem;

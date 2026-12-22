@@ -8,6 +8,8 @@ import type { MotionCtx } from '../utils';
 export function setChapter({ $$ }: MotionCtx, sec: HTMLElement) {
   document.documentElement.style.setProperty('--a', sec.dataset.a || '#FF6A00');
   document.body.classList.toggle('on-cream', !!sec.dataset.cream);
+  // the logo heroes end their headline in the bottom-right corner, so the corner tagline steps aside there
+  document.body.classList.toggle('tag-off', sec.classList.contains('lp'));
 
   const chapters: string[] = [];
   $$('.sec').forEach(s => {
