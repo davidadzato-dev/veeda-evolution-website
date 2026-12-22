@@ -204,6 +204,38 @@ export function PageMotion({ children }: { children: ReactNode }) {
           $$('.badge').forEach((b, i) => gsap.to(b, { y: (i ? -24 : 24) * rem(), duration: 1.5, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
           $$('.follow').forEach(f => { const rowsL = $$('.row', f.closest('.sec')!); const tl = gsap.timeline({ repeat: -1 }); rowsL.forEach((r, i) => { tl.to(f, { y: i * 118 * rem(), duration: .5, ease: 'power3.inOut' }).add(() => rowsL.forEach((x, j) => { x.style.opacity = j === i ? '1' : '.55'; ($('.rn', x) as HTMLElement).style.fontFamily = j === i ? 'Unb' : ''; })).to({}, { duration: 1 }); }); });
         }
+        // signature transition: each section holds and sinks back as it ends; the next one rises over it,
+        // opening out of an E that grows to fill the screen. Created last so pinned sections are measured first.
+        if (!mob) {
+          const secs = $$<HTMLElement>(':scope > .sec, :scope > .pin-spacer > .sec');
+          const ownPin = (s: HTMLElement) => s.matches('.svcPin,.stackPin,.typePin,.yearPin') || !!s.querySelector('.reelFull');
+          // E outline (14 points, 0..1) and the same points pushed out to the full rectangle
+          const EP = [[0, .1], [.14, 0], [1, 0], [1, .3], [.84, .3], [.84, .42], [.95, .42], [.95, .6], [.84, .6], [.84, .72], [1, .72], [1, 1], [.12, 1], [0, .88]];
+          const RP = [[0, 0], [0, 0], [1, 0], [1, .3], [1, .3], [1, .42], [1, .42], [1, .6], [1, .6], [1, .72], [1, .72], [1, 1], [0, 1], [0, 1]];
+          secs.forEach((sec, i) => {
+            sec.style.zIndex = String(i + 1);
+            const next = secs[i + 1];
+            if (next && !ownPin(sec)) {
+              const shade = document.createElement('div'); shade.className = 'secShade'; sec.appendChild(shade);
+              ScrollTrigger.create({ trigger: sec, start: 'bottom bottom', end: () => '+=' + innerHeight, pin: true, pinSpacing: false });
+              gsap.timeline({ scrollTrigger: { trigger: sec, start: 'bottom bottom', end: () => '+=' + innerHeight, scrub: true } })
+                .to(sec, { scale: .9, ease: 'none', transformOrigin: '50% 100%' }, 0).to(shade, { opacity: .7, ease: 'none' }, 0);
+            }
+            if (i > 0) {
+              const o = { p: 0 };
+              const draw = () => {
+                const W = sec.offsetWidth, H = sec.offsetHeight, vh = innerHeight, ew = W * .46, eh = ew * .86, ex = (W - ew) / 2, ey = vh * .12, t = o.p;
+                if (t >= .999) { sec.style.clipPath = ''; return; }
+                sec.style.clipPath = 'polygon(' + EP.map((e, k) => {
+                  const x = ex + e[0] * ew, y = ey + e[1] * eh, X = RP[k][0] * W, Y = RP[k][1] * H;
+                  return `${(x + (X - x) * t).toFixed(1)}px ${(y + (Y - y) * t).toFixed(1)}px`;
+                }).join(',') + ')';
+              };
+              draw();
+              gsap.to(o, { p: 1, ease: 'power2.in', onUpdate: draw, scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 8%', scrub: true, onRefresh: draw } });
+            }
+          });
+        }
         // both desktop and phones
         $$('.svlist .in').forEach(l => gsap.fromTo(l, { y: 0 }, { y: () => -(l.firstElementChild as HTMLElement).offsetHeight * 4, duration: 6, ease: 'steps(4)', repeat: -1 }));
         $$('.strip').forEach(s => gsap.to(s, { x: () => -((s.firstElementChild as HTMLElement).offsetWidth + 12 * rem()) * 4, duration: 10, ease: 'none', repeat: -1 }));

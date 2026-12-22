@@ -6,6 +6,10 @@
  */
 import { useEffect, useRef } from 'react';
 import { mStyle } from './kit';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export type LPPhoto = { img: string; label: string };
 type Props = {
@@ -41,7 +45,7 @@ export function LogoPlay({ ch, bg, wall, col, words, eyebrow, capL, capR, photos
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     let L = innerWidth < 768 ? P : D, k = 1;
     const cards = cardEls.map((e, i) => ({ e, out: [...L.spill[i]], vx: 0, vy: 0, held: false, p: 0, v: 0, lift: 0, lv: 0, top: 0, delay: i * .06 }));
-    const S = { t: 0, intro: 0, started: false, drag: false, ang: 0, w: 0, dragAng: 0, moved: 0, tx: 0, ty: 0, s: 0, sv: 0, pop: false,
+    const S = { zoom: 0, t: 0, intro: 0, started: false, drag: false, ang: 0, w: 0, dragAng: 0, moved: 0, tx: 0, ty: 0, s: 0, sv: 0, pop: false,
       spill: 0, spillT: 0, rip: -9, lastIn: 0, played: false, hover: -1, cd: -1, cdx: 0, cdy: 0, cmov: 0, cs: 0, csv: 0, hv: 0, wall: 0, z: 30, inside: false };
     const ptr = { x: L.CX, y: L.CY + 400 };
 
@@ -84,6 +88,9 @@ export function LogoPlay({ ch, bg, wall, col, words, eyebrow, capL, capR, photos
     const enter = () => { S.inside = true; }, leave = () => { S.inside = false; };
     sec.addEventListener('mouseenter', enter); sec.addEventListener('mouseleave', leave);
     layout(); addEventListener('resize', layout);
+    // scroll: fly into the globe (desktop only)
+    const zoomST = innerWidth >= 768 && !RM ? ScrollTrigger.create({ trigger: sec, start: 'top top', end: () => '+=' + innerHeight, scrub: true, onUpdate: st => { S.zoom = st.progress; } }) : null;
+    const words = [...sec.querySelectorAll<HTMLElement>('.lpW')], caps = [...sec.querySelectorAll<HTMLElement>('.lpCap')];
 
     const sp = (x: number, v: number, t: number, kk: number, d: number, dt: number) => { v += ((t - x) * kk - v * d) * dt; return [x + v * dt, v]; };
     const ease = (t: number) => (t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3));
@@ -112,9 +119,12 @@ export function LogoPlay({ ch, bg, wall, col, words, eyebrow, capL, capR, photos
       S.tx += (tgtX - S.tx) * Math.min(1, dt * 6); S.ty += (tgtY - S.ty) * Math.min(1, dt * 6);
       [S.s, S.sv] = sp(S.s, S.sv, (S.drag ? -.06 : 0) + (onLogo(ptr.x, ptr.y) && !S.drag && S.inside ? .03 : 0), 260, 14, dt);
       if (S.pop) { S.sv += 2.6; S.pop = false; }
-      const sc = (RM ? 1 : .6 + .4 * intro) * (1 + S.s) * (1 + Math.sin(t * 1.6) * .008);
+      const z = S.zoom, ze = z * z * (3 - 2 * z);
+      const sc = (RM ? 1 : .6 + .4 * intro) * (1 + S.s) * (1 + Math.sin(t * 1.6) * .008) * (1 + ze * 7);
       logo.style.transform = `translate(${px(L.CX - L.LW / 2)}px,${px(L.CY + Y - L.LH / 2)}px) perspective(${px(1400)}px) rotateX(${S.tx}deg) rotateY(${S.ty}deg) rotate(${S.ang - (1 - intro) * 40}deg) scale(${sc})`;
-      logo.style.opacity = String(intro);
+      logo.style.opacity = String(intro * (1 - Math.max(0, (z - .7) / .3)));
+      words.forEach((w, i) => { w.style.transform = `translateX(${(i === 1 ? 1 : -1) * ze * 900 * k}px)`; w.style.opacity = String(1 - ze); });
+      caps.forEach(c => { c.style.opacity = String(1 - ze * 1.5); });
       ring.style.transform = `translate(${px(L.CX - L.R * 1.2)}px,${px(L.CY + Y - L.R * 1.2)}px)`; ring.style.opacity = S.drag ? '.35' : '0';
       { const u2 = (t - S.rip) / .9; if (u2 >= 0 && u2 <= 1) { pulse.style.opacity = String((1 - u2) * .8); pulse.style.transform = `translate(${px(L.CX - L.R * 1.1)}px,${px(L.CY + Y - L.R * 1.1)}px) scale(${.7 + u2 * 1.5})`; } else pulse.style.opacity = '0'; }
       // photos
@@ -138,10 +148,12 @@ export function LogoPlay({ ch, bg, wall, col, words, eyebrow, capL, capR, photos
         const isH = S.spill === 1 && p > .8 && (S.cd < 0 || S.cd === i) && Math.abs(ptr.x - x) < hw && Math.abs(ptr.y - y) < hh;
         if (isH) S.hover = i;
         [c.lift, c.lv] = sp(c.lift, c.lv, isH && fine ? 1 : 0, 200, 16, dt);
-        const s = (L.rest - (L.rest - L.out) * Math.min(1, Math.max(0, p))) * (1 + c.lift * .12) * intro;
+        const fly = ze * (1.4 + i * .25), fa = (i / cards.length) * Math.PI * 2 + 1;
+        const s = (L.rest - (L.rest - L.out) * Math.min(1, Math.max(0, p))) * (1 + c.lift * .12) * intro * (1 + fly * .8);
         const pk = c.held ? 0 : (.015 + i * .004) * p;
         if (c.held) c.top = ++S.z;
-        c.e.style.transform = `translate(${px(x - L.CW / 2 + (ptr.x - L.CX) * pk)}px,${px(y + Y - L.CH / 2 + arc + (ptr.y - L.CY) * pk - c.lift * 16)}px) rotate(${r * (1 - c.lift * .6)}deg) scale(${s})`;
+        c.e.style.opacity = String(1 - Math.max(0, ze * 1.3 - .3));
+        c.e.style.transform = `translate(${px(x - L.CW / 2 + (ptr.x - L.CX) * pk + Math.cos(fa) * fly * 700)}px,${px(y + Y - L.CH / 2 + arc + (ptr.y - L.CY) * pk - c.lift * 16 + Math.sin(fa) * fly * 500)}px) rotate(${r * (1 - c.lift * .6)}deg) scale(${s})`;
         c.e.style.zIndex = String(p > .5 ? (c.held ? 60 : isH ? 59 : c.top || 22 + i) : 10);
       });
       S.hv += (((S.played || S.spill) ? 0 : intro) - S.hv) * Math.min(1, dt * 5); hint.style.opacity = String(S.hv);
@@ -162,7 +174,7 @@ export function LogoPlay({ ch, bg, wall, col, words, eyebrow, capL, capR, photos
     const loop = (n: number) => { const dt = Math.min(.05, (n - last) / 1000); last = n; if (vis || S.t < .2) step(dt); raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
     return () => {
-      cancelAnimationFrame(raf); io.disconnect(); removeEventListener('resize', layout); cur.remove();
+      cancelAnimationFrame(raf); io.disconnect(); zoomST?.kill(); removeEventListener('resize', layout); cur.remove();
       [logo, ...cardEls].forEach(el => el.removeEventListener('pointerdown', pd));
       window.removeEventListener('pointermove', pm); window.removeEventListener('pointerup', pu); window.removeEventListener('pointercancel', pu);
       sec.removeEventListener('mouseenter', enter); sec.removeEventListener('mouseleave', leave);
