@@ -11,6 +11,15 @@ const SERVICES: [string, string, string, string][] = [
 ];
 const split = (n: string) => n === 'EVENT MANAGEMENT' ? <>EVENT<br />MANAGEMENT</> : n === 'AUDIO-VISUAL' ? <>AUDIO-<br />VISUAL</> : n === 'BRAND ACTIVATIONS' ? <>BRAND<br />ACTIVATIONS</> : <>ADVER-<br />TISING</>;
 
+const EVENTS = [
+  { name: 'GUBA AWARDS', name2: 'GUBA Awards', img: 'guba', where: 'London · 2023', format: 'Awards night', case: '' },
+  { name: '3i AFRICA SUMMIT', name2: '3i Africa Summit', img: 'i3speaker', where: 'AICC, Accra · 2026', format: 'Keynotes, panels and pitches', case: '/work/3i-africa-summit/' },
+  { name: 'ZENITH BANK HEALTH WALK', name2: 'Zenith Bank Health Walk', img: 'zenith', where: 'Accra · 2025', format: 'Health walk', case: '' },
+  { name: 'INTERCEM AFRICA', name2: 'Intercem Africa', img: 'intercem', where: 'Ghana · 2026', format: 'Conference', case: '' },
+  { name: 'COCA-COLA ECCBC', name2: 'Coca-Cola ECCBC', img: 'cocacola', where: '2026', format: 'Leadership meeting', case: '' },
+  { name: 'VODAFONE HEALTHLINE', name2: 'Vodafone Healthline', img: 'vodafone', where: 'To confirm', format: 'TV programme', case: '' },
+];
+
 export default function Home() {
   return (
     <PageMotion>
@@ -62,24 +71,31 @@ export default function Home() {
         <div className="abs svDots" style={{ left: 0, width: '100%', top: '960rem', textAlign: 'center', color: C.green }}>{[0, 1, 2, 3].map(i => <i key={i} className={i ? '' : 'on'} />)}</div>
       </Sec>
 
-      <Sec bg={C.night} ch="Our work" h={2240}>
-        <Wall c={C.nightW} n={26} />
+      <Sec bg={C.night} ch="Our work" h={860}>
+        <Wall c={C.nightW} n={10} />
         <Abs x={544} y={140} w={640} h={300} cls="Ew chunk" s={{ background: C.orange }} m={{ o: 0 }}>
           <T fs={64} c={C.night} cls="abs" s={{ position: 'absolute', left: '36rem', top: '26rem' }}>Fourteen events,</T>
           <T fs={56} c={C.night} cls="abs" s={{ position: 'absolute', left: '66rem', top: '204rem' }}>three continents.</T>
         </Abs>
         <Btn href="/work/" x={1090} y={460} bg={C.orange}>See our work</Btn>
         <Abs x={560} y={560} w={560} fs={26} c={C.orange} s={{ lineHeight: 1.18 }}>Summits and conferences, awards nights, health walks and TV studios. Every room we have run, from Accra to London to Abu Dhabi, in one place.</Abs>
-        <Abs x={32} y={860} fs={18} c={C.orange} s={{ opacity: .7 }} m={{ mt: 20 }}>[ every event ]</Abs>
-        <div className="abs stack" style={{ left: 0, top: '880rem', width: '100%', height: '900rem', overflow: 'hidden' }}>
-          <div className="in">{['GUBA AWARDS', '3i AFRICA SUMMIT', 'ZENITH BANK HEALTH WALK', 'INTERCEM AFRICA', 'COCA-COLA ECCBC', 'VODAFONE HEALTHLINE'].map(s => <div key={s} className="unb si" style={{ height: '150rem', lineHeight: '150rem', textAlign: 'center', fontSize: '84rem', letterSpacing: '-.02em', color: C.orange }}>{s}</div>)}</div>
+      </Sec>
+
+      {/* pinned: scroll through the events, the sharp one sets the photo and the details */}
+      <Sec bg={C.night} ch="Our work" h={1117} cls="stackPin">
+        <Wall c={C.nightW} n={14} />
+        <Abs x={32} y={110} fs={18} c={C.orange} s={{ opacity: .7 }}>[ every event ]</Abs>
+        <div className="abs stack" style={{ left: 0, top: 0, width: '100%', height: '1117rem', overflow: 'hidden' }}>
+          <div className="in">{EVENTS.map(e => <div key={e.name} className="unb si" data-name={e.name2} data-where={e.where} data-format={e.format} data-href={e.case} style={{ height: '150rem', lineHeight: '150rem', textAlign: 'center', fontSize: '84rem', letterSpacing: '-.02em', color: C.orange }}>{e.name}</div>)}</div>
         </div>
-        <Abs x={654} y={1150} w={420} h={300} rot={-9} cls="tilt" ph="i3speaker" s={{ boxShadow: '0 30rem 50rem rgba(0,0,0,.5)' }} />
-        <div className="abs" style={{ left: '300rem', top: '1520rem', display: 'flex', flexWrap: 'wrap', gap: '20rem 120rem', color: C.orange }}>
-          {[['EVENT', '3i Africa Summit'], ['WHERE', 'AICC, Accra · 2026'], ['FORMAT', 'Keynotes, panels and pitches']].map(([a, b]) => <div key={a}><T fs={12} s={{ letterSpacing: '.14em', opacity: .6 }}>{a}</T><T fs={18} s={{ marginTop: '8rem' }}>{b}</T></div>)}
-          <a href="/work/3i-africa-summit/" data-case="/work/3i-africa-summit/" className="cardlink"><T fs={16} s={{ textDecoration: 'underline', marginTop: '20rem' }}>SEE THE CASE →</T></a>
+        <div className="abs tilt swap isPh" style={{ left: '654rem', top: '410rem', width: '420rem', height: '300rem', overflow: 'hidden', transform: 'rotate(-9deg)', boxShadow: '0 30rem 50rem rgba(0,0,0,.5)', ['--ar' as string]: '420 / 300' }}>
+          {EVENTS.map((e, i) => <div key={e.img} className="ph" data-i={i} style={{ backgroundImage: `url(/assets/${e.img}.jpg)`, opacity: i ? 0 : 1 }} />)}
         </div>
-        <Btn href="/work/" x={760} y={2050} bg={C.orange}>See every event</Btn>
+        <div className="abs details" style={{ left: '300rem', top: '960rem', display: 'flex', flexWrap: 'wrap', gap: '20rem 120rem', color: C.orange }}>
+          {(['EVENT', 'WHERE', 'FORMAT'] as const).map((a, k) => <div key={a}><T fs={12} s={{ letterSpacing: '.14em', opacity: .6 }}>{a}</T><T fs={18} cls={`d${k}`} s={{ marginTop: '8rem', minWidth: '240rem' }}>{[EVENTS[0].name2, EVENTS[0].where, EVENTS[0].format][k]}</T></div>)}
+          <a href="/work/3i-africa-summit/" data-case="/work/3i-africa-summit/" className="cardlink dCase" style={{ visibility: 'hidden' }}><T fs={16} s={{ textDecoration: 'underline', marginTop: '20rem' }}>SEE THE CASE →</T></a>
+        </div>
+        <Btn href="/work/" x={1440} y={96} bg={C.orange}>See every event</Btn>
       </Sec>
 
       <Sec bg={C.cream} ch="Key facts" h={1500}>

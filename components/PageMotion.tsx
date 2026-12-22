@@ -124,7 +124,28 @@ export function PageMotion({ children }: { children: ReactNode }) {
             const upd = (p: number) => { gsap.set(inn, { y: base * u - p * step * u * (items.length - 1) }); items.forEach((it, i) => { const d = Math.abs(i - p * (items.length - 1)); it.style.filter = `blur(${Math.min(d * 5, 14)}px)`; it.style.opacity = String(Math.max(1 - d * .45, .25)); }); };
             upd(p0); ScrollTrigger.create({ trigger: st.closest('.sec')!, start, end, scrub: true, onUpdate: s => upd(p0 + s.progress * (1 - p0)) });
           };
-          $$('.stack').forEach(st => { stack(st, 150, 'top top', 'bottom bottom', 270, .2); const tilt = $('.tilt', st.closest('.sec')!); if (tilt) gsap.to(tilt, { rotation: -3, scale: 1.08, scrollTrigger: { trigger: st, start: 'top 60%', end: 'bottom top', scrub: true } }); });
+          // events: the section pins, the list scrolls through, the sharp event swaps the photo and the details
+          $$('.stackPin').forEach(sec => {
+            const st = $('.stack', sec), items = $$('.si', st), inn = $('.in', st), lay = $$('.swap .ph', sec), tilt = $('.swap', sec), u = rem(), n = items.length;
+            const d = [0, 1, 2].map(k => $('.d' + k, sec)), cs = $('.dCase', sec); let cur = 0;
+            const show = (a: number, fwd: boolean) => {
+              const nx = lay[a], it = items[a];
+              gsap.killTweensOf(lay); lay.forEach((l, j) => { if (j !== a) gsap.to(l, { opacity: 0, duration: .35, delay: .15 }); l.style.zIndex = j === a ? '2' : '1'; });
+              gsap.fromTo(nx, { opacity: 1, clipPath: fwd ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)', scale: 1.18 }, { clipPath: 'inset(0% 0 0% 0)', scale: 1, duration: .6, ease: 'power3.out' });
+              gsap.fromTo(tilt, { rotation: -9 + (fwd ? 4 : -4) }, { rotation: a % 2 ? -5 : -9, duration: .7, ease: 'back.out(2)' });
+              const vals = [it.dataset.name!, it.dataset.where!, it.dataset.format!];
+              gsap.timeline().to(d, { y: -14 * u, opacity: 0, duration: .15, stagger: .03 })
+                .add(() => { d.forEach((el, k) => { el.textContent = vals[k]; }); if (cs) cs.style.visibility = it.dataset.href ? 'visible' : 'hidden'; })
+                .fromTo(d, { y: 14 * u, opacity: 0 }, { y: 0, opacity: 1, duration: .3, stagger: .05, ease: 'power3.out' });
+            };
+            const upd = (p: number) => {
+              gsap.set(inn, { y: 485 * u - p * 150 * u * (n - 1) });
+              items.forEach((it, i) => { const dd = Math.abs(i - p * (n - 1)); it.style.filter = `blur(${Math.min(dd * 5, 14)}px)`; it.style.opacity = String(Math.max(1 - dd * .45, .25)); });
+              const a = Math.round(p * (n - 1)); if (a !== cur) { show(a, a > cur); cur = a; }
+            };
+            upd(0);
+            ScrollTrigger.create({ trigger: sec, start: 'top top', end: '+=220%', pin: true, scrub: true, onUpdate: s => upd(s.progress) });
+          });
           $$('.ystack').forEach(st => stack(st, 170, 'top 30%', 'bottom 30%', 0, 0));
           $$('.weL').forEach(e => gsap.from(e, { x: -500 * rem(), duration: 1, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 85%' } }));
           $$('.weR').forEach(e => gsap.from(e, { x: 500 * rem(), duration: 1, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 85%' } }));
