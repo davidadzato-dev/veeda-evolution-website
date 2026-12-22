@@ -9,7 +9,9 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
-const SHOWREEL_SRC = ''; // e.g. '/assets/showreel.mp4'
+// The current file is a placeholder reel made from E-volution's photos. Replace it with the real showreel.
+const SHOWREEL_SRC = '/assets/showreel.mp4';
+const PLACEHOLDER = true; // set to false once the real showreel is in place
 
 const SHOTS = [
   { img: 'gubastage', name: 'GUBA Awards', where: 'London · 2023' },
@@ -53,7 +55,11 @@ export function ReelPlayer() {
       gsap.fromTo(el, { clipPath: `circle(0% at ${origin.current})` }, { clipPath: `circle(150% at ${origin.current})`, duration: .8, ease: 'power3.inOut' });
       setPaused(false);
       const vid = el.querySelector('video');
-      if (vid) { vid.currentTime = 0; vid.play().catch(() => {}); }
+      if (vid) {
+        vid.currentTime = 0; vid.play().catch(() => {});
+        const bar = el.querySelector('.rpBar i') as HTMLElement, tc = el.querySelector('.rpTc') as HTMLElement;
+        vid.ontimeupdate = () => { const s = vid.currentTime; bar.style.width = `${(s / (vid.duration || 1)) * 100}%`; tc.textContent = `00:${String(Math.floor(s)).padStart(2, '0')}:${String(Math.floor((s % 1) * 25)).padStart(2, '0')}`; };
+      }
       else {
         // photo reel: each shot wipes in out of an E, then slowly pushes in
         const shots = [...el.querySelectorAll<HTMLElement>('.rpShot')], cap = el.querySelector('.rpCap') as HTMLElement, bar = el.querySelector('.rpBar i') as HTMLElement, tc = el.querySelector('.rpTc') as HTMLElement;
@@ -94,7 +100,7 @@ export function ReelPlayer() {
     <div ref={root} className="rp" role="dialog" aria-modal="true" aria-label="E-volution showreel" aria-hidden={!open}>
       <div className="rpFrame">
         {SHOWREEL_SRC
-          ? <video src={SHOWREEL_SRC} playsInline controls={false} loop />
+          ? <video src={SHOWREEL_SRC} playsInline muted controls={false} loop preload="none" />
           : SHOTS.map(s => <div key={s.img + s.name} className="rpShot"><div className="ph" style={{ backgroundImage: `url(/assets/${s.img}.jpg)` }} /></div>)}
         <i className="vf tl" /><i className="vf tr" /><i className="vf bl" /><i className="vf br" />
         <div className="rpRec"><span className="rpDot" /> REC <span className="rpTc">00:00:00</span></div>
@@ -103,7 +109,7 @@ export function ReelPlayer() {
       <div className="rpBar"><i /></div>
       <div className="rpRow">
         <div className="rpTitle">E-volution® Showreel</div>
-        {!SHOWREEL_SRC && <div className="rpNote">Showreel video to come from E-volution. Showing event photos for now.</div>}
+        {(PLACEHOLDER || !SHOWREEL_SRC) && <div className="rpNote">Placeholder reel made from E-volution’s event photos. The final showreel is still to come.</div>}
         <button className="btn rpBtn" onClick={() => setPaused(p => !p)}>{paused ? 'Play  ▶' : 'Pause  ❚❚'}</button>
         <button className="rpClose" aria-label="Close the showreel" onClick={() => setOpen(false)}><i /><i /></button>
       </div>

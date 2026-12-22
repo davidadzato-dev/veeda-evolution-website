@@ -354,3 +354,4 @@ body.on-cream #hdr .home{background:var(--night);padding:8rem 18rem 8rem 10rem;c
   .rpRow{flex-wrap:wrap;gap:10px}.rpTitle{font-size:16px}.rpNote{font-size:11px;width:100%;order:3}
   .rpClose{width:56px;height:40px}.rpClose i{height:2px}.rpFrame .vf{display:none}
 }
+.rpFrame:has(video) .vf,.rpFrame:has(video) .rpRec{display:none}

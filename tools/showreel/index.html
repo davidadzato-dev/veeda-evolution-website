@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Unb;src:url(fonts/unbounded-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:Arc;src:url(fonts/archivo-latin-700-normal.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#120E0E}
+#v{position:relative;width:1920px;height:1080px;overflow:hidden;background:#120E0E;font-family:Arc;color:#FFF3DC}
+.shot{position:absolute;inset:0;overflow:hidden;opacity:0}
+.shot .ph{position:absolute;inset:-4%;background-size:cover;background-position:center}
+.shot .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,14,0) 45%,rgba(18,14,14,.75) 100%)}
+.name{position:absolute;left:110px;bottom:150px;font-family:Unb;font-weight:900;font-size:120px;letter-spacing:-.03em;line-height:.95;white-space:nowrap}
+.name span{display:inline-block}
+.meta{position:absolute;left:116px;bottom:100px;font-size:26px;letter-spacing:.16em;text-transform:uppercase}
+.num{position:absolute;right:110px;bottom:96px;font-family:Unb;font-weight:900;font-size:40px;letter-spacing:.04em}
+.wipe{position:absolute;inset:0;z-index:20;opacity:0}
+.E{clip-path:polygon(0 10%,14% 0,100% 0,100% 30%,84% 30%,84% 42%,95% 42%,95% 60%,84% 60%,84% 72%,100% 72%,100% 100%,12% 100%,0 88%)}
+.wall{position:absolute;left:-60px;top:-40px;font-family:Unb;font-weight:900;font-size:190px;line-height:.86;white-space:nowrap;color:#4A0B08}
+.glo{position:absolute;left:50%;top:50%;width:420px;margin:-183px 0 0 -210px}
+.wm{position:absolute;left:50%;top:640px;width:900px;margin-left:-450px}
+.sub{position:absolute;left:0;width:100%;text-align:center;top:735px;font-size:26px;letter-spacing:.3em;color:#FFC21A}
+.big{position:absolute;left:0;width:100%;text-align:center;font-family:Unb;font-weight:900;letter-spacing:-.03em}
+.vf{position:absolute;width:90px;height:90px;border:7px solid #FFC21A;z-index:30}
+.vf.tl{left:50px;top:50px;border-right:0;border-bottom:0}.vf.tr{right:50px;top:50px;border-left:0;border-bottom:0}
+.vf.bl{left:50px;bottom:50px;border-right:0;border-top:0}.vf.br{right:50px;bottom:50px;border-left:0;border-top:0}
+.rec{position:absolute;left:170px;top:62px;z-index:30;font-size:24px;letter-spacing:.14em;display:flex;gap:14px;align-items:center}
+.rec i{width:18px;height:18px;border-radius:50%;background:#FF6A00}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:10px;padding:10px;opacity:0}
+.grid div{background-size:cover;background-position:center}
+#grain{position:absolute;inset:0;z-index:40;opacity:.08;mix-blend-mode:overlay;pointer-events:none}
+</style></head>
+<body><div id="v">
+  <!-- intro -->
+  <div id="intro" class="shot" style="opacity:1;background:#3A0806">
+    <div class="wall" id="wall"></div>
+    <img class="glo" id="g1" src="assets/globe.png">
+    <img class="wm" id="wm1" src="assets/wordmark.png">
+    <div class="sub" id="sub1">SHOWREEL · ACCRA · ABU DHABI · SINCE 2010</div>
+  </div>
+  <div id="shots"></div>
+  <div class="grid" id="grid"></div>
+  <!-- end card -->
+  <div id="end" class="shot" style="background:#120E0E">
+    <img class="glo" id="g2" src="assets/globe.png" style="top:40%">
+    <div class="big" id="e1" style="top:640px;font-size:86px;color:#FF6A00">From concept</div>
+    <div class="big" id="e2" style="top:740px;font-size:86px;color:#FFC21A">to show day.</div>
+    <img class="wm" id="wm2" src="assets/wordmark.png" style="top:900px;width:520px;margin-left:-260px">
+  </div>
+  <div class="wipe E" id="w1"></div>
+  <i class="vf tl"></i><i class="vf tr"></i><i class="vf bl"></i><i class="vf br"></i>
+  <div class="rec"><i id="dot"></i>REC <span id="tc">00:00:00:00</span></div>
+  <canvas id="grain" width="480" height="270"></canvas>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+const SH=[['gubastage','GUBA Awards','London · 2023','#FF6A00'],['i3speaker','3i Africa Summit','AICC, Accra · 2026','#FFC21A'],['zenith','Zenith Bank','Health walk · Accra · 2025','#4CCB6E'],
+['intercem','Intercem Africa','Conference · Ghana · 2026','#FF6A00'],['guba','GUBA Awards','Awards night · London','#FFC21A'],['vodafone','Vodafone Healthline','TV programme','#4CCB6E'],
+['cocacola','Coca-Cola ECCBC','Leadership meeting · 2026','#FF6A00'],['i3panel','3i Africa Summit','Panels · Accra · 2026','#FFC21A'],['crew','Five people, one laptop','Accra · since 2010','#4CCB6E']];
+const v=document.getElementById('v'),wrap=document.getElementById('shots');
+document.getElementById('wall').innerHTML=Array.from({length:8},(_,i)=>`<div>${(i%2?'VOLUTIONE-':'E-VOLUTION').repeat(4)}</div>`).join('');
+SH.forEach(([img,n,m],i)=>{const d=document.createElement('div');d.className='shot';d.innerHTML=`<div class="ph" style="background-image:url(assets/${img}.jpg)"></div><div class="tint"></div><div class="name">${[...n].map(c=>c===' '?' ':`<span>${c}</span>`).join('')}</div><div class="meta">${m}</div><div class="num">0${i+1} / 0${SH.length}</div>`;wrap.appendChild(d)});
+const grid=document.getElementById('grid');['guba','i3speaker','zenith','intercem','cocacola','vodafone','eatghana','crew','gubastage','i3room','i3panel','guba'].forEach(p=>{const d=document.createElement('div');d.style.backgroundImage=`url(assets/${p}.jpg)`;grid.appendChild(d)});
+// grain
+const gc=document.getElementById('grain').getContext('2d'),gd=gc.createImageData(480,270);
+const grain=()=>{for(let i=0;i<gd.data.length;i+=4){const x=Math.random()*255;gd.data[i]=gd.data[i+1]=gd.data[i+2]=x;gd.data[i+3]=255}gc.putImageData(gd,0,0)};
+const T=gsap.timeline({paused:true});
+// intro 0-3.2
+T.from('#wall div',{x:i=>i%2?-300:300,duration:3.2,ease:'none'},0)
+ .from('#g1',{scale:.2,rotation:-200,opacity:0,duration:1.1,ease:'back.out(1.6)'},.2)
+ .from('#wm1',{y:40,opacity:0,duration:.7,ease:'power3.out'},1.0)
+ .from('#sub1',{opacity:0,letterSpacing:'.8em',duration:.8,ease:'power3.out'},1.3)
+ .to('#g1',{scale:9,rotation:90,duration:.7,ease:'power3.in'},2.6)
+ .to(['#wm1','#sub1'],{opacity:0,duration:.3},2.6);
+// shots
+const shots=[...wrap.children];let t=3.1;const D=2.35;
+shots.forEach((s,i)=>{const col=SH[i][3];
+ T.set('#w1',{background:col,opacity:1,clipPath:'polygon(0 10%,14% 0,100% 0,100% 30%,84% 30%,84% 42%,95% 42%,95% 60%,84% 60%,84% 72%,100% 72%,100% 100%,12% 100%,0 88%)'},t)
+  .fromTo('#w1',{scale:.05,rotation:i%2?-20:20},{scale:3.2,rotation:0,duration:.42,ease:'power3.in'},t)
+  .set(s,{opacity:1},t+.36).set(shots.filter(x=>x!==s),{opacity:0},t+.36).set('#intro',{opacity:0},t+.36)
+  .to('#w1',{opacity:0,duration:.12},t+.4)
+  .fromTo(s.querySelector('.ph'),{scale:1.25,xPercent:i%2?-3:3,yPercent:i%3?2:-2},{scale:1.04,xPercent:0,yPercent:0,duration:D+.4,ease:'none'},t+.36)
+  .fromTo(s.querySelectorAll('.name span'),{yPercent:110,opacity:0},{yPercent:0,opacity:1,stagger:.025,duration:.45,ease:'power3.out'},t+.55)
+  .fromTo(s.querySelector('.meta'),{opacity:0,x:-30},{opacity:1,x:0,duration:.4},t+.8)
+  .fromTo(s.querySelector('.num'),{opacity:0},{opacity:1,duration:.3},t+.8)
+  .to(s.querySelectorAll('.name span'),{yPercent:-110,opacity:0,stagger:.015,duration:.25,ease:'power2.in'},t+D-.15);
+ t+=D;});
+// rapid montage
+T.set('#grid',{opacity:1},t).set(shots,{opacity:0},t);
+[...grid.children].forEach((g,i)=>T.fromTo(g,{opacity:0,scale:1.3},{opacity:1,scale:1,duration:.22,ease:'power3.out'},t+i*.12));
+T.to('#grid',{scale:1.15,duration:2.2,ease:'none'},t);
+t+=2.2;
+// end card
+T.set('#end',{opacity:1},t).set('#grid',{opacity:0},t)
+ .from('#g2',{scale:6,rotation:-120,opacity:0,duration:.9,ease:'power3.out'},t)
+ .from('#e1',{yPercent:100,opacity:0,duration:.6,ease:'power3.out'},t+.6)
+ .from('#e2',{yPercent:100,opacity:0,duration:.6,ease:'power3.out'},t+.8)
+ .from('#wm2',{opacity:0,y:20,duration:.6},t+1.2)
+ .to('#g2',{rotation:'+=30',duration:3,ease:'sine.inOut'},t+.9)
+ .to({}, {duration:.1}, t+3.4);
+window.__dur=T.duration();
+window.__frame=(s)=>{T.seek(s,false);grain();const f=Math.floor(s*25)%25,sec=Math.floor(s);document.getElementById('tc').textContent=`00:00:${String(sec).padStart(2,'0')}:${String(f).padStart(2,'0')}`;document.getElementById('dot').style.opacity=Math.floor(s*2)%2?0:1};
+window.__frame(0);
+</script></body></html>
