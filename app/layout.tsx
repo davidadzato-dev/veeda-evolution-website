@@ -10,6 +10,7 @@ import '@/styles/transitions.css';
 import '@/styles/sections.css';
 import '@/styles/logo-play.css';
 import '@/styles/reel-player.css';
+import '@/styles/patterns.css';
 import { Shell } from '@/components/layout/Shell';
 
 export const metadata: Metadata = {
@@ -26,6 +27,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preload" href="/fonts/unbounded-latin-900-normal.woff2" as="font" type="font/woff2" crossOrigin="" />
         <link rel="preload" href="/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link
+          rel="preload"
+          href="/fonts/bebas-neue-latin-400-normal.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin=""
+        />
       </head>
       <body>
         <Shell>{children}</Shell>

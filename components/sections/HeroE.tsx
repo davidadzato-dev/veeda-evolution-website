@@ -1,5 +1,6 @@
 import { Abs, Glow, Sec, Wall } from '@/components/ui/kit';
 import { SpinSeal } from '@/components/interactive/SpinSeal';
+import { Shard } from '@/components/patterns/Patterns';
 
 /** Hero with photos cycling inside a breathing E, three big words and the spinnable seal. */
 export function HeroE({
@@ -11,6 +12,7 @@ export function HeroE({
   eyebrow,
   photos,
   words,
+  shards,
 }: {
   bg: string;
   wall: string;
@@ -20,6 +22,8 @@ export function HeroE({
   eyebrow: string;
   photos: [string, string][];
   words: [string, string, string];
+  /** office shards peeking out from behind the E (paths in section coordinates) */
+  shards?: [string, string][];
 }) {
   return (
     <Sec bg={bg} ch={ch} h={1117} cls="hero" a={col}>
@@ -28,6 +32,7 @@ export function HeroE({
       <Abs x={410} y={110} fs={20} c={col} m={{ o: 1 }}>
         {eyebrow}
       </Abs>
+      {shards && <Shard h={1117} paths={shards} />}
       <Abs
         x={374}
         y={150}

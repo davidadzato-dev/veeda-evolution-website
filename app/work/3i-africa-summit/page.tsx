@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Abs, C, Hair, Sec, T, VF, Btn } from '@/components/ui/kit';
 import { Footer, HeroE, Outline } from '@/components/sections';
+import { Dots, ChunkDrips, EdgeDrips } from '@/components/patterns/Patterns';
 import { PageMotion } from '@/components/motion/PageMotion';
 
 export const metadata: Metadata = {
@@ -24,6 +25,10 @@ export default function Case() {
           ['i3room', 'The room'],
         ]}
         words={['3i Africa', 'Summit,', 'Accra 2026.']}
+        shards={[
+          ['M1240 100 L1520 150 L1300 222 Z', C.orange],
+          ['M240 1000 L520 830 L560 870 L280 1040 Z', C.yellow],
+        ]}
       />
 
       <Sec bg={C.forest} ch="The case" h={1200}>
@@ -53,6 +58,7 @@ export default function Case() {
             </Abs>
           </div>
         ))}
+        <ChunkDrips c={C.green} x={1010} y={900} w={560} h={196} seed={8} />
         <Abs
           x={960}
           y={170}
@@ -88,12 +94,14 @@ export default function Case() {
         bg={C.night}
         lines={['KEYNOTES ·', 'PANELS ·', 'PITCHES.']}
         col={C.yellow}
+        stripes="bl"
         size={150}
         ch="The format"
         fill={1}
       />
 
       <Sec bg={C.red} ch="From the room" h={1200} a={C.orange}>
+        <Dots x={40} y={60} c={C.yellow} />
         <Abs x={440} y={110} fs={20} c={C.orange} s={{ letterSpacing: '.06em' }}>
           ● REC 3i AFRICA SUMMIT, ACCRA 2026
         </Abs>
@@ -150,6 +158,7 @@ export default function Case() {
       </Sec>
 
       <Sec bg={C.cream} ch="More from 2026" h={1117}>
+        <EdgeDrips c={C.red} seed={10} />
         <Abs x={60} y={150} fs={96} c={C.night} cls="unb" s={{ letterSpacing: '-.03em' }} as="h2" m={{ fs: 36 }}>
           More from 2026
         </Abs>
@@ -171,7 +180,7 @@ export default function Case() {
           ← Back to work
         </Btn>
       </Sec>
-      <Footer />
+      <Footer shard="M1120 980 L1440 700 L1350 1060 Z" />
     </PageMotion>
   );
 }

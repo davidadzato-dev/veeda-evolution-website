@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Abs, C, Glow, Hair, Ph, Sec, T, Wall } from '@/components/ui/kit';
 import { Footer } from '@/components/sections';
+import { Dots, EdgeDrips, Shard } from '@/components/patterns/Patterns';
 import { PageMotion } from '@/components/motion/PageMotion';
 import { TYPES, WORK, ROWS, FLO } from '@/content/work';
 import { SpinSeal } from '@/components/interactive/SpinSeal';
@@ -32,6 +33,7 @@ export default function Work() {
             <Ph img={p} />
           </div>
         ))}
+        <Shard h={1117} paths={[['M490 250 L770 205 L560 420 Z', C.yellow]]} />
         <Abs x={544} y={300} w={640} h={340} cls="Ew heroChunk chunk" s={{ background: C.orange }} m={{ mt: 20 }}>
           <h1
             className="fs abs"
@@ -111,6 +113,7 @@ export default function Work() {
         <Abs x={1000} y={220} w={640} fs={56} c={C.yellow} cls="tHead" s={{ lineHeight: 1 }} as="h2">
           {TYPES[0].head}
         </Abs>
+        <Shard h={1117} paths={[['M930 760 L1086 682 L1034 760 L1125 754 L956 905 L995 806 Z', C.orange]]} />
         <div
           className="abs E tSwap isPh"
           style={{
@@ -142,6 +145,7 @@ export default function Work() {
 
       <Sec bg={C.night} ch="Selected work" h={1900} a={C.orange}>
         <Wall c={C.nightW} n={23} />
+        <Dots x={1150} y={470} c={C.green} />
         <Abs x={544} y={140} w={640} h={300} cls="Ew chunk" s={{ background: C.orange }}>
           <T fs={60} c={C.night} cls="abs" s={{ position: 'absolute', left: '30rem', top: '26rem' }}>
             Fourteen events,
@@ -198,6 +202,7 @@ export default function Work() {
       </Sec>
 
       <Sec bg={C.cream} ch="Every event" h={1300}>
+        <EdgeDrips c={C.night} seed={12} />
         <Abs x={60} y={150} fs={96} c={C.night} cls="unb" s={{ letterSpacing: '-.03em' }} as="h2" m={{ fs: 40 }}>
           Every event
         </Abs>
@@ -248,7 +253,7 @@ export default function Work() {
           More events to come from E-volution.
         </Abs>
       </Sec>
-      <Footer />
+      <Footer shard="M1100 1040 L1300 640 L1440 1000 Z" />
     </PageMotion>
   );
 }

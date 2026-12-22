@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { Abs, C, Glow, Orbit, Sec, T, Wall } from '@/components/ui/kit';
-import { Footer } from '@/components/sections';
+import { Footer, WallSlogan } from '@/components/sections';
 import { LogoPlay } from '@/components/interactive/LogoPlay';
+import { Dots, Shard, Stripes } from '@/components/patterns/Patterns';
 import { PageMotion } from '@/components/motion/PageMotion';
 import { YEARS, CITIES, NUMBERS, PROMISES } from '@/content/about';
 
@@ -34,6 +35,7 @@ export default function About() {
       />
 
       <Sec bg={C.night} ch="We are" h={1117}>
+        <Stripes x={1340} y={760} mirror />
         <h2 className="sr">We are</h2>
         <Abs x={60} y={380} fs={190} c={C.yellow} cls="unb weL" m={{ fs: 56, o: 0 }}>
           WE
@@ -58,6 +60,7 @@ export default function About() {
       </Sec>
 
       <Sec bg={C.forest} ch="Since 2010" h={1117} cls="yearPin">
+        <Dots x={1330} y={120} c={C.green} />
         <Wall c="#102D1B" n={16} size={92} />
         <Glow x={314} y={60} w={1100} h={760} c={C.green} o={0.22} />
         <Abs x={60} y={110} fs={18} c={C.green} s={{ opacity: 0.8 }}>
@@ -163,6 +166,7 @@ export default function About() {
         </Abs>
         <Orbit x={-86} y={640} w={1900} h={560} rot={-4} c={C.orange} />
         <div className="abs cities" style={{ left: 0, top: 0, width: '100%', height: '100%' }}>
+          <Shard h={1500} paths={[['M830 660 L1070 600 L910 790 Z', C.yellow]]} />
           {CITIES.map(([n, c, p], i) => {
             const x = 40 + i * 420,
               y = 700 + (i % 2 ? 60 : 0),
@@ -233,6 +237,7 @@ export default function About() {
 
       <Sec bg={C.cream} ch="By the numbers" h={1240}>
         <h2 className="sr">By the numbers</h2>
+        <Dots x={1560} y={110} c={C.orange} />
         <div className="abs nums" style={{ left: 0, top: 0, width: '100%', height: '560rem' }}>
           {NUMBERS.map(([n, l, c], i) => (
             <div
@@ -293,7 +298,17 @@ export default function About() {
           ))}
         </div>
       </Sec>
-      <Footer />
+      <WallSlogan
+        ch="Go big"
+        bg={C.yellow}
+        c={C.night}
+        shadow={C.orange}
+        lines={[
+          { t: 'GO BIG', x: 60, y: 60, fs: 400 },
+          { t: 'OR GO HOME', x: 313, y: 430, fs: 400 },
+        ]}
+      />
+      <Footer drips={C.yellow} />
     </PageMotion>
   );
 }

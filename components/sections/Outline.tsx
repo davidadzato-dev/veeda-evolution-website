@@ -1,4 +1,5 @@
 import { Sec } from '@/components/ui/kit';
+import { Stripes } from '@/components/patterns/Patterns';
 
 /** Outline words that fill in, one line after another, as you scroll. */
 export function Outline({
@@ -8,6 +9,7 @@ export function Outline({
   size,
   ch,
   fill = 1,
+  stripes,
 }: {
   bg: string;
   lines: string[];
@@ -15,11 +17,14 @@ export function Outline({
   size: number;
   ch: string;
   fill?: number;
+  /** office stripes out of the bottom-left or bottom-right corner */
+  stripes?: 'bl' | 'br';
 }) {
   const h = lines.length * size * 1.08 + 320;
   return (
     <Sec bg={bg} ch={ch} h={h} cls="olsec">
       <h2 className="sr">{lines.join(' ')}</h2>
+      {stripes && <Stripes x={stripes === 'bl' ? -180 : 1360} y={h - 330} mirror={stripes === 'br'} />}
       {lines.map((l, i) => (
         <div
           key={i}

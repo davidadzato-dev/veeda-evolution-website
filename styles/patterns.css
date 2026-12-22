@@ -1,0 +1,76 @@
+/* Office patterns (drips, shards, stripes, dots) and the wall slogan sections.
+   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+
+@font-face {
+  font-family: Beb;
+  src: url(/fonts/bebas-neue-latin-400-normal.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* drips: paint from the section above runs down over this one, or off the bottom of a chunk */
+.drips {
+  position: absolute;
+  pointer-events: none;
+}
+.drips svg {
+  display: block;
+  overflow: visible;
+}
+.edgeDrips {
+  left: 0;
+  top: 0;
+  width: 100%;
+  z-index: 3;
+}
+.drips .d {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+
+.shard,
+.stripes,
+.dots {
+  pointer-events: none;
+  overflow: visible;
+}
+.shard path {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* wall slogans: tall condensed type with a hard shadow that lands last (--sh goes 0 → 1) */
+.wallLine {
+  position: absolute;
+  font-family: Beb, Impact, sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: calc(var(--sh, 1) * 18rem) calc(var(--sh, 1) * 22rem) 0 var(--shc);
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .edgeDrips {
+    height: 70px !important;
+  }
+  .footer .edgeDrips {
+    height: 44px !important;
+  }
+  .wallSec {
+    padding: 96px 0 72px !important;
+    gap: 0 !important;
+    overflow: hidden;
+  }
+  .wallLine {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    font-size: 30vw !important;
+    margin-left: -4vw;
+    text-shadow: 2.4vw 2.8vw 0 var(--shc);
+  }
+  .wallLine + .wallLine {
+    margin-left: 10vw;
+  }
+}

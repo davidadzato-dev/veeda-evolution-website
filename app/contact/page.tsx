@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Abs, C, Glow, Orbit, Sec, T, Wall } from '@/components/ui/kit';
 import { Footer, Outline, Wave } from '@/components/sections';
+import { Dots, ChunkDrips, Shard } from '@/components/patterns/Patterns';
 import { PageMotion } from '@/components/motion/PageMotion';
 import { SpinSeal } from '@/components/interactive/SpinSeal';
 import { BriefForm } from '@/components/interactive/BriefForm';
@@ -21,6 +22,7 @@ export default function Contact() {
         <Abs x={364} y={130} fs={20} c={C.orange}>
           (Contact)
         </Abs>
+        <ChunkDrips c={C.orange} x={430} y={760} w={700} h={245} seed={11} />
         <Abs x={364} y={170} w={1000} h={700} cls="E heroChunk chunk" s={{ background: C.orange }}>
           <h1
             className="fs abs"
@@ -87,12 +89,14 @@ export default function Contact() {
         bg={C.night}
         lines={['TELL US ABOUT', 'THE ROOM.', 'THE DATE,', 'THE PEOPLE,', 'THE GOAL.']}
         col={C.yellow}
+        stripes="br"
         size={120}
         ch="The brief"
         fill={2}
       />
 
       <Sec bg={C.cream} ch="Send the brief" h={1300}>
+        <Dots x={470} y={800} c={C.orange} />
         <Abs x={60} y={170} w={520} h={600} cls="E chunk" s={{ background: C.orange }} m={{ o: 0 }}>
           <h2
             className="unb fs abs"
@@ -147,6 +151,7 @@ export default function Contact() {
             Address to confirm
           </T>
         </Abs>
+        <Shard h={1117} paths={[['M1480 150 L1700 110 L1560 260 Z', C.yellow]]} />
         <Abs
           x={908}
           y={190}

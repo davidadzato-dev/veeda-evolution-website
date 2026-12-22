@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { C, Sec, T, VF } from '@/components/ui/kit';
 import { Footer, HeroE, Reel } from '@/components/sections';
+import { Dots, EdgeDrips } from '@/components/patterns/Patterns';
 import { PageMotion } from '@/components/motion/PageMotion';
 import { SERVICES } from '@/content/services';
 import { TLink } from '@/components/ui/TLink';
@@ -26,6 +27,10 @@ export default function Services() {
           ['zenith', 'Zenith Bank Health Walk'],
         ]}
         words={['Four', 'services,', 'all in house.']}
+        shards={[
+          ['M1260 140 L1540 112 L1300 232 Z', C.orange],
+          ['M1230 960 L1460 860 L1380 1080 L1250 1060 Z', C.yellow],
+        ]}
       />
       {SERVICES.map((s, i) => {
         const left = i % 2 === 0,
@@ -34,6 +39,8 @@ export default function Services() {
           text = s.bg === C.cream ? C.night : s.a;
         return (
           <Sec key={s.n} bg={s.bg} ch={s.name.charAt(0) + s.name.slice(1).toLowerCase()} h={1117} a={s.a} cls="svc">
+            {i > 0 && s.bg === C.cream && <EdgeDrips c={SERVICES[i - 1].bg} seed={6} />}
+            {i === 1 && <Dots x={860} y={900} c={C.yellow} />}
             <div
               className="abs unb deco"
               aria-hidden
@@ -128,7 +135,7 @@ export default function Services() {
         );
       })}
       <Reel bg={C.night} img="i3room" riders={['gubastage', 'i3speaker', 'cocacola']} />
-      <Footer />
+      <Footer shard="M1060 1020 L1360 600 L1420 900 Z" />
     </PageMotion>
   );
 }

@@ -28,6 +28,7 @@ import {
 } from './effects/parallax';
 import { desktopFloats, desktopFloatsLate, sharedEntrances, sharedLoops } from './effects/ambient';
 import { sectionTransitions } from './effects/sectionTransition';
+import { edgeDrips, patterns } from './effects/patterns';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -70,6 +71,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
           headingsRise(c);
           servicesScroll(c);
           desktopFloatsLate(c);
+          patterns(c);
 
           sectionTransitions(c); // after every pin
           wallpaperDrift(c);
@@ -79,6 +81,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
         }
 
         sharedLoops(c);
+        edgeDrips(c);
         outlineFill(c);
         sharedEntrances(c);
         trackChapters(c);

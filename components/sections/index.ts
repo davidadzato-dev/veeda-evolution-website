@@ -4,3 +4,4 @@ export { Outline } from './Outline';
 export { Wave } from './Wave';
 export { Reel } from './Reel';
 export { Footer } from './Footer';
+export { WallSlogan } from './WallSlogan';

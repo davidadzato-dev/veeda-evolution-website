@@ -1,6 +1,7 @@
 import { Abs, C, Ph, Sec, T, Wall, Btn } from '@/components/ui/kit';
-import { Footer, Outline, Reel, Wave } from '@/components/sections';
+import { Footer, Outline, Reel, Wave, WallSlogan } from '@/components/sections';
 import { LogoPlay } from '@/components/interactive/LogoPlay';
+import { Dots, ChunkDrips, EdgeDrips, Shard } from '@/components/patterns/Patterns';
 import { PageMotion } from '@/components/motion/PageMotion';
 import { HOME_SERVICES, EVENTS } from '@/content/home';
 
@@ -79,6 +80,7 @@ export default function Home() {
         <Btn href="/about/" x={32} y={1230}>
           About us
         </Btn>
+        <Shard h={1500} paths={[['M270 1160 L480 1050 L400 1160 L512 1148 L310 1332 L372 1210 Z', C.orange]]} />
         <Abs x={836} y={920} w={860} h={480} cls="reelTile" ph="zenith" s={{ cursor: 'pointer' }} m={{ mt: 12 }} />
         <Abs x={836} y={1414} fs={22} c={C.yellow}>
           E-volution® Showreel
@@ -89,6 +91,7 @@ export default function Home() {
 
       <Sec bg={C.forest} ch="What we do" h={1117}>
         <h2 className="sr">What we do</h2>
+        <Dots x={1330} y={600} c={C.green} grid />
         <Abs x={60} y={250} fs={150} c={C.green} cls="unb" s={{ lineHeight: 0.92 }} m={{ fs: 52 }}>
           WHAT
           <br className="dOnly" /> WE
@@ -180,6 +183,7 @@ export default function Home() {
 
       <Sec bg={C.forest} ch="Services" h={1000} cls="svcPin">
         <h2 className="sr">Our four services</h2>
+        <Shard h={1000} paths={[['M270 300 L570 90 L630 136 L332 358 Z', C.yellow]]} />
         <div
           className="abs E svM"
           style={{ left: '374rem', top: '170rem', width: '980rem', height: '680rem', background: C.orange }}
@@ -245,6 +249,7 @@ export default function Home() {
 
       <Sec bg={C.night} ch="Our work" h={860}>
         <Wall c={C.nightW} n={10} />
+        <ChunkDrips c={C.orange} x={584} y={370} w={520} h={182} seed={3} />
         <Abs x={544} y={140} w={640} h={300} cls="Ew chunk" s={{ background: C.orange }} m={{ o: 0 }}>
           <T fs={64} c={C.night} cls="abs" s={{ position: 'absolute', left: '36rem', top: '26rem' }}>
             Fourteen events,
@@ -292,6 +297,7 @@ export default function Home() {
             ))}
           </div>
         </div>
+        <Shard h={1117} paths={[['M450 70 L715 120 L480 260 Z', C.yellow]]} />
         <div
           className="abs tilt swap isPh"
           style={{
@@ -352,6 +358,8 @@ export default function Home() {
       </Sec>
 
       <Sec bg={C.cream} ch="Key facts" h={1500}>
+        <EdgeDrips c={C.night} seed={4} />
+        <Dots x={990} y={600} c={C.orange} />
         <Abs x={240} y={140} w={560} h={480} cls="E chunk" s={{ background: C.orange }}>
           <T fs={62} c={C.night} cls="abs" s={{ position: 'absolute', left: '60rem', top: '110rem', lineHeight: 1.04 }}>
             Sixteen years,
@@ -443,12 +451,14 @@ export default function Home() {
         bg={C.night}
         lines={['SUMMITS &', 'CONFERENCES', 'AWARDS NIGHTS', 'HEALTH WALKS', '& TV STUDIOS.']}
         col={C.yellow}
+        stripes="bl"
         size={124}
         ch="What we run"
         fill={2}
       />
 
       <Sec bg={C.night} ch="Clients" h={1900} a={C.green}>
+        <ChunkDrips c={C.green} x={680} y={1540} w={300} h={150} seed={5} />
         <div className="marq" style={{ top: '170rem', left: 0, color: C.green }}>
           <span className="mq" style={{ display: 'inline-block' }}>
             {Array(2)
@@ -469,6 +479,7 @@ export default function Home() {
           <div style={{ position: 'absolute', inset: 0, background: C.green, mixBlendMode: 'multiply' }} />
           <div style={{ position: 'absolute', inset: 0, background: 'rgba(11,34,20,.35)' }} />
         </div>
+        <Dots x={1420} y={230} c={C.green} grid />
         <Abs
           x={540}
           y={1080}
@@ -490,6 +501,14 @@ export default function Home() {
       </Sec>
 
       <Wave bg={C.night} rows={['FROM CONCEPT', 'TO SHOW DAY.']} cols={[C.orange, C.yellow]} />
+      <WallSlogan
+        ch="No excuses"
+        bg={C.orange}
+        c="#FFFFFF"
+        shadow="#B33A00"
+        drips={C.night}
+        lines={[{ t: 'NO EXCUSES', x: -155, y: 250, fs: 560 }]}
+      />
       <Footer />
     </PageMotion>
   );

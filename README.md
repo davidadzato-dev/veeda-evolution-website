@@ -35,8 +35,9 @@ content/                 the words, lists and photo names for each page: edit te
   site.ts                nav links, menu captions, contact details, showreel shots
 components/
   ui/                    building blocks: kit.tsx (<Abs>, <Sec>, <T>, colours…), TLink.tsx (links with the page swipe)
-  sections/              sections used on several pages: HeroE, Outline, Wave, Reel, Footer
+  sections/              sections used on several pages: HeroE, Outline, Wave, Reel, WallSlogan, Footer
   interactive/           things you play with: LogoPlay, SpinSeal, ReelPlayer, BriefForm
+  patterns/              office patterns from the E-volution office murals: drips, shards, stripes, dots
   layout/                the site frame around every page
     Shell.tsx            puts the frame together
     Loader.tsx  Menu.tsx  Cursor.tsx
@@ -50,7 +51,7 @@ components/
       heroes.ts  text.ts  parallax.ts  ambient.ts  chapters.ts
 lib/env.ts               small shared helpers (breakpoint, design pixel, reduced motion)
 styles/                  CSS by area, loaded in order from app/layout.tsx
-  base  layout  header  cursor  loader  menu  transitions  sections  logo-play  reel-player
+  base  layout  header  cursor  loader  menu  transitions  sections  logo-play  reel-player  patterns
 public/assets/           official logo artwork, E-volution photos, placeholder showreel
 tools/showreel/          how the placeholder showreel was made
 ```
@@ -78,6 +79,18 @@ tools/showreel/          how the placeholder showreel was made
 - **Motion** (`motion/`): phones get a lighter set; `prefers-reduced-motion` turns the ambient motion off.
 - **Showreel player** (`interactive/ReelPlayer.tsx`): opens from any `data-reel` element.
 - **Brief form** (`interactive/BriefForm.tsx`).
+
+## Office patterns
+
+Taken from the murals at E-volution's Accra office. Each pattern has one job, so they never feel random:
+
+- **Drips:** paint from one section running down over the next (`EdgeDrips`), or off the bottom of a chunk (`ChunkDrips`).
+- **Shards:** peeking out from behind a photo or chunk.
+- **Curved stripes:** sweeping out of one corner.
+- **Dots:** a small marker stuck on an edge.
+- **Wall slogans:** NO EXCUSES (Home) and GO BIG OR GO HOME (About), in Bebas Neue (SIL Open Font License).
+
+Only the brand colours. On phones only the drips and the slogans stay.
 
 ## Code style
 

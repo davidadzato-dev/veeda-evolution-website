@@ -1,4 +1,5 @@
 import { Abs, C, Ph, Sec, VF } from '@/components/ui/kit';
+import { Stripes } from '@/components/patterns/Patterns';
 
 /** Full-width showreel: the tile opens up to fill the screen while the section is pinned. */
 export function Reel({
@@ -24,6 +25,7 @@ export function Reel({
         <Ph img={img} />
       </div>
       <VF x={80} y={66} w={1568} h={908} c={col} />
+      <Stripes x={1340} y={760} mirror />
       <Abs x={440} y={40} fs={18} c={C.orange} m={{ hide: true }}>
         ● REC
       </Abs>
