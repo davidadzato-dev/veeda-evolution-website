@@ -456,7 +456,7 @@ export default function Home() {
           y={1080}
           w={560}
           h={520}
-          cls="chunk"
+          cls="chunk clientsChunk"
           s={{ background: C.green, clipPath: 'polygon(0 0,78% 0,78% 16%,100% 16%,82% 100%,22% 100%)' }}
         >
           <T fs={64} c={C.night} cls="abs" s={{ position: 'absolute', left: '34rem', top: '30rem' }}>

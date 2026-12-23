@@ -1,5 +1,5 @@
 /* Section pieces: manifesto, outlines, cards, pinned stories, footer and the rest.
-   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+   Phone rules (phones, and tablets held upright: see COMPACT in lib/env.ts) sit next to the desktop rules they adjust. */
 
 :focus-visible {
   outline: 3px dashed var(--yellow);
@@ -190,7 +190,7 @@
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   .w,
   .ol,
   .marq,
@@ -290,14 +290,18 @@
     width: 100% !important;
     height: auto !important;
   }
+  /* the strip slides sideways; the section clips it, so the photos keep coming in from the right */
   .strip {
-    overflow: hidden;
+    overflow: visible;
     width: calc(100% + 44px) !important;
     margin-left: -22px;
   }
   .strip > div {
     width: 150px !important;
     height: 96px !important;
+  }
+  .clientsChunk {
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%) !important;
   }
   .svlist {
     height: 180px !important;
@@ -388,7 +392,7 @@
     aspect-ratio: 16/10;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   .fglo {
     width: 72px !important;
   }
@@ -402,7 +406,7 @@
     color: inherit;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   .mani {
     text-indent: 0 !important;
   }
@@ -419,7 +423,7 @@
     padding: 0 !important;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   .cities,
   .nums,
   .proms {
@@ -495,7 +499,7 @@
     width: 100% !important;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   .chunk.E {
     padding-right: 24% !important;
   }
@@ -535,7 +539,7 @@
   user-select: none !important;
   -webkit-user-select: none !important;
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   .stackPin .swap .ph:not([data-i='0']) {
     display: none;
   }
@@ -543,7 +547,7 @@
     display: none !important;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   .tSwap .ph:not(:first-child),
   .ySwap .ph:not(:first-child) {
     display: none;
@@ -560,7 +564,7 @@
 .casePin .svL[data-on] a {
   pointer-events: auto;
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   .casePin .svL a {
     pointer-events: auto;
   }

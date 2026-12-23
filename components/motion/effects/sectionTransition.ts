@@ -65,7 +65,7 @@ export function sectionTransitions({ $$, onRevert }: MotionCtx) {
   onRevert(() => ScrollTrigger.removeEventListener('refresh', layer));
 
   sections.forEach((sec, i) => {
-    // outgoing: hold for one screen, tilt back and darken
+    // outgoing: hold for one screen, step back and dim
     const next = sections[i + 1];
     if (next && !hasOwnPin(sec)) {
       const shade = document.createElement('div');
@@ -82,12 +82,13 @@ export function sectionTransitions({ $$, onRevert }: MotionCtx) {
         .timeline({
           scrollTrigger: { trigger: sec, start: 'bottom bottom', end: () => '+=' + innerHeight, scrub: true },
         })
+        // a quieter step back: it dims early (so the eye goes to the E opening over it), with a gentler tilt
         .to(
           sec,
-          { scale: 0.86, rotationX: 8, transformPerspective: 1800, transformOrigin: '50% 100%', ease: 'none' },
+          { scale: 0.92, rotationX: 4, transformPerspective: 1800, transformOrigin: '50% 100%', ease: 'none' },
           0,
         )
-        .to(shade, { opacity: 0.75, ease: 'none' }, 0);
+        .to(shade, { opacity: 0.88, ease: 'power2.out' }, 0);
     }
 
     // incoming: clip to an E centred on the screen, then morph the E out to the full rectangle

@@ -6,7 +6,7 @@
  */
 import { useEffect, useRef } from 'react';
 import { mStyle } from '@/components/ui/kit';
-import { wallRows } from '@/lib/env';
+import { isPhone, offsetX, rem, wallRows } from '@/lib/env';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -109,8 +109,9 @@ export function LogoPlay({ ch, bg, wall, col, words, eyebrow, capL, capR, photos
       curT = curB.firstElementChild as HTMLElement;
     const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    let L = innerWidth < 768 ? P : D,
-      k = 1;
+    let L = isPhone() ? P : D,
+      k = 1,
+      hx = 0;
     const cards = cardEls.map((e, i) => ({
       e,
       out: [...L.spill[i]],
@@ -159,8 +160,12 @@ export function LogoPlay({ ch, bg, wall, col, words, eyebrow, capL, capR, photos
     const ptr = { x: L.CX, y: L.CY + 400 };
 
     const layout = () => {
-      L = innerWidth < 768 ? P : D;
-      k = sec.clientWidth / L.W;
+      L = isPhone() ? P : D;
+      // one design pixel: on desktop the same unit as the rest of the page (centred on very wide screens);
+      // on phones and tablets the phone frame fits the section both ways and is centred across it
+      k = isPhone() ? Math.min(sec.clientWidth / L.W, sec.clientHeight / L.H) : rem();
+      hx = isPhone() ? (sec.clientWidth - L.W * k) / 2 : 0;
+      [logo, ring, pulse, ...cardEls].forEach(e => (e.style.marginLeft = hx ? hx + 'px' : ''));
       // centre the phone frame vertically in the section
       Object.assign(logo.style, { width: L.LW * k + 'px', height: L.LH * k + 'px' });
       cardEls.forEach(e => Object.assign(e.style, { width: L.CW * k + 'px', height: L.CH * k + 'px' }));
@@ -173,7 +178,7 @@ export function LogoPlay({ ch, bg, wall, col, words, eyebrow, capL, capR, photos
     const oy = () => (L === P ? Math.max(0, (sec.clientHeight / k - L.H) / 2) : 0);
     const toDesign = (e: PointerEvent | MouseEvent) => {
       const r = sec.getBoundingClientRect();
-      return [(e.clientX - r.left) / k, (e.clientY - r.top) / k - oy()];
+      return [(e.clientX - r.left - offsetX() - hx) / k, (e.clientY - r.top) / k - oy()];
     };
     const onLogo = (x: number, y: number) => Math.hypot(x - L.CX, y - L.CY) < L.R;
 
@@ -273,7 +278,7 @@ export function LogoPlay({ ch, bg, wall, col, words, eyebrow, capL, capR, photos
     addEventListener('resize', layout);
     // scroll: fly into the globe (desktop only)
     const zoomST =
-      innerWidth >= 768 && !RM
+      !isPhone() && !RM
         ? ScrollTrigger.create({
             trigger: sec,
             start: 'top top',
@@ -449,10 +454,10 @@ export function LogoPlay({ ch, bg, wall, col, words, eyebrow, capL, capR, photos
       [S.cs, S.csv] = sp(S.cs, S.csv, fine && (over || S.drag || S.hover >= 0 || S.cd >= 0) ? 1 : 0, 220, 20, dt);
       cur.classList.toggle('on', fine && S.cs > 0.02);
       const r = sec.getBoundingClientRect();
-      cur.style.transform = `translate(${r.left + ptr.x * k}px,${r.top + (ptr.y + Y) * k}px)`;
-      const cz = Math.max(0, 26 + 92 * S.cs) * (innerWidth / 1728);
+      cur.style.transform = `translate(${r.left + offsetX() + hx + ptr.x * k}px,${r.top + (ptr.y + Y) * k}px)`;
+      const cz = Math.max(0, 26 + 92 * S.cs) * rem();
       curB.style.width = curB.style.height = cz + 'px';
-      curB.style.fontSize = (15 * innerWidth) / 1728 + 'px';
+      curB.style.fontSize = 15 * rem() + 'px';
       curB.style.background = S.drag || S.cd >= 0 ? 'var(--green)' : 'var(--yellow)';
       curT.style.opacity = S.cs > 0.75 ? '1' : '0';
       curT.textContent = S.drag

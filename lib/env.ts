@@ -12,16 +12,22 @@ declare global {
   }
 }
 
-/** Phones get their own layout below this width (px). Keep in step with the CSS media queries. */
-export const PHONE_MAX = 768;
+/**
+ * Phones (either way up), and tablets held upright, get the stacked one-column layout. Keep in step with the CSS media
+ * queries (styles/*.css use this same query).
+ */
+export const COMPACT = '(max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px)';
 
-export const isPhone = () => window.innerWidth < PHONE_MAX;
+export const isPhone = () => matchMedia(COMPACT).matches;
 
 /**
- * One design pixel in screen pixels.
- * Desktop is drawn on a 1728px-wide frame, phones on a 700px-wide one (see styles/base.css).
+ * One design pixel in screen pixels: the root font size. Desktop is drawn on a 1728px-wide frame, capped
+ * by the screen height on very wide screens; phones on a 700px-wide frame (see styles/base.css).
  */
-export const rem = () => window.innerWidth / (isPhone() ? 700 : 1728);
+export const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || innerWidth / 1728;
+
+/** Left offset of the centred desktop layout on very wide screens (0 elsewhere). */
+export const offsetX = () => (isPhone() ? 0 : Math.max(0, (innerWidth - 1728 * rem()) / 2));
 
 export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 

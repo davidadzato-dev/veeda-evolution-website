@@ -1,5 +1,5 @@
 /* First-visit loader.
-   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+   Phone rules (phones, and tablets held upright: see COMPACT in lib/env.ts) sit next to the desktop rules they adjust. */
 
 /* loader */
 #loader {
@@ -106,7 +106,7 @@
 #loader .blinds i:nth-child(6) {
   top: 83.333%;
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   #loader .lrows {
     font-size: 90px;
   }

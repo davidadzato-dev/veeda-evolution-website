@@ -1,5 +1,5 @@
 /* Custom cursor: the globe that follows the mouse.
-   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+   Phone rules (phones, and tablets held upright: see COMPACT in lib/env.ts) sit next to the desktop rules they adjust. */
 
 @media (hover: hover) and (pointer: fine) {
   body.cur-on,

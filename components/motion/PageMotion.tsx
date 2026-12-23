@@ -12,7 +12,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { isPhone, prefersReducedMotion, PHONE_MAX } from '@/lib/env';
+import { isPhone, prefersReducedMotion, rem } from '@/lib/env';
 import { createCtx } from './utils';
 import { setChapter, trackChapters } from './effects/chapters';
 import { headingsRise, manifesto, outlineFill, speedLean, waves } from './effects/text';
@@ -108,16 +108,17 @@ export function PageMotion({ children }: { children: ReactNode }) {
     // start once the fonts are in, so text is measured at its real size
     document.fonts.ready.then(() => requestAnimationFrame(init));
 
-    // crossing the phone breakpoint reloads; any other width change rebuilds the motion at the new size
-    let width = innerWidth;
+    // switching between the phone and desktop layouts reloads; any other change of size rebuilds the motion
+    const phone = isPhone();
+    let unit = rem();
     let timer = 0;
     const onResize = () => {
-      if (innerWidth < PHONE_MAX !== width < PHONE_MAX) {
+      if (isPhone() !== phone) {
         location.reload();
         return;
       }
-      if (innerWidth === width) return;
-      width = innerWidth;
+      if (rem() === unit) return;
+      unit = rem();
       clearTimeout(timer);
       timer = window.setTimeout(() => {
         const y = scrollY;

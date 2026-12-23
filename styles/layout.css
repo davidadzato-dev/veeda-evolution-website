@@ -1,5 +1,5 @@
 /* Layout: sections, absolutely placed elements, E shapes, photos, wallpaper and glow.
-   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+   Phone rules (phones, and tablets held upright: see COMPACT in lib/env.ts) sit next to the desktop rules they adjust. */
 
 /* sections + placement */
 .sec {
@@ -131,7 +131,7 @@
   filter: blur(120rem);
   pointer-events: none;
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   .dOnly,
   .deco,
   .mh,
@@ -186,7 +186,7 @@
     inset: 0;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   .sec .playb {
     display: flex !important;
     position: relative !important;

@@ -1,5 +1,5 @@
 /* Playable logo hero and the small spinnable seal.
-   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+   Phone rules (phones, and tablets held upright: see COMPACT in lib/env.ts) sit next to the desktop rules they adjust. */
 
 /* ============ playable logo hero ============ */
 .lp {
@@ -144,7 +144,7 @@
   will-change: transform;
   filter: drop-shadow(0 20rem 30rem rgba(0, 0, 0, 0.45));
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   /* playable logo hero on phones */
   .lp {
     height: min(205vw, 100svh) !important;
@@ -199,7 +199,7 @@
     display: none;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   .seal {
     width: 96px !important;
   }

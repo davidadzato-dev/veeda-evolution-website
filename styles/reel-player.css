@@ -1,5 +1,5 @@
 /* Full-screen showreel player.
-   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+   Phone rules (phones, and tablets held upright: see COMPACT in lib/env.ts) sit next to the desktop rules they adjust. */
 
 /* ===== showreel player ===== */
 .rp {
@@ -150,7 +150,7 @@
 .rpClose i + i {
   transform: rotate(-45deg);
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   .rp {
     gap: 12px;
   }
@@ -205,7 +205,7 @@
 .rpFrame:has(video) .rpRec {
   display: none;
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   .rpRow {
     flex-wrap: wrap;
   }

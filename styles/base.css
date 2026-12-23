@@ -1,5 +1,5 @@
 /* Base: colour tokens, fonts, sizing (1rem = one design pixel), type helpers, grain.
-   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+   Phone rules (phones, and tablets held upright: see COMPACT in lib/env.ts) sit next to the desktop rules they adjust. */
 
 /* Sizing: on desktop 1rem = 1 design pixel of the 1728px Figma frame (html font-size = 100vw / 1728).
    On phones (below 768px) 1rem = 1 pixel of a 700px frame (see the phone rule further down). */
@@ -35,7 +35,10 @@
   --a: var(--orange);
 }
 html {
-  font-size: calc(100vw / 1728);
+  /* capped by the height too, so very wide, short screens (ultrawide monitors, short windows) keep every
+     section on screen; the layout is then centred (--ox) with the section colours running to the edges */
+  font-size: min(calc(100vw / 1728), calc(100vh / 972));
+  --ox: max(0px, calc((100vw - 1728rem) / 2));
 }
 * {
   box-sizing: border-box;
@@ -91,14 +94,22 @@ html.lenis,
 html.lenis body {
   height: auto;
 }
-/* ============ PHONE (< 768px) ============ */
-@media (max-width: 767px) {
+/* ============ PHONE AND UPRIGHT TABLET (see COMPACT in lib/env.ts) ============ */
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   html {
     font-size: calc(100vw / 700);
+    --ox: 0px;
+    --tk: 1;
   }
   .fs {
-    font-size: var(--mfs, clamp(12px, calc(var(--fs) * 0.36px + 7px), 56px)) !important;
+    font-size: calc(var(--mfs, clamp(12px, calc(var(--fs) * 0.36px + 7px), 56px)) * var(--tk)) !important;
     line-height: 1.12;
+  }
+}
+/* upright tablets: the phone layout, with its type scaled up for the bigger screen */
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  html {
+    --tk: 1.45;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -109,5 +120,22 @@ html.lenis body {
 @keyframes rpBlink {
   50% {
     opacity: 0;
+  }
+}
+
+/* Very wide screens: the layout keeps its proportions and sits in the middle (--ox is 0 everywhere else).
+   Margins (not transforms, which the animations own) move each piece in by --ox from its own edge, so pieces
+   placed from the left, from the right, or stretched across all line up with the centred frame. Wallpaper,
+   shading, the full-screen reel photo, edge drips, the logo marquee and the wave still run edge to edge. */
+@media (min-width: 1200px) and (min-height: 521px),
+  (min-width: 768px) and (orientation: landscape) and (min-height: 521px) {
+  .sec > *:not(.wall):not(.secShade):not(.reelFull):not(.edgeDrips):not(.marq):not(.wave):not(.clientsPh) {
+    margin-left: var(--ox);
+    margin-right: var(--ox);
+    /* pieces set to the full width fill the frame, not the whole screen */
+    max-width: calc(100% - 2 * var(--ox));
+  }
+  .sec > .reelFull {
+    width: 100% !important;
   }
 }

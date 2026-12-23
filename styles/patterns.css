@@ -1,5 +1,5 @@
 /* Office patterns (drips, shards, stripes, dots) and the wall slogan sections.
-   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+   Phone rules (phones, and tablets held upright: see COMPACT in lib/env.ts) sit next to the desktop rules they adjust. */
 
 @font-face {
   font-family: Beb;
@@ -22,6 +22,13 @@
 .dripBox {
   position: relative;
   width: 100%;
+}
+/* on very wide screens the edge drips spread across the extra width without getting longer */
+@media (min-width: 1200px) and (min-height: 521px), (min-width: 768px) and (orientation: landscape) and (min-height: 521px) {
+  .edgeDrips .dripBox {
+    height: 100%;
+    aspect-ratio: auto !important;
+  }
 }
 .dripBox .band {
   position: absolute;
@@ -74,9 +81,9 @@
   will-change: transform;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   .edgeDrips {
-    height: 70px !important;
+    height: 54px !important;
   }
   .footer .edgeDrips {
     height: 44px !important;

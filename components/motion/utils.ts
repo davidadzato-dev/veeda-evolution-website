@@ -1,3 +1,4 @@
+import { rem } from '@/lib/env';
 /**
  * Shared pieces for the scroll and ambient motion.
  * Every effect receives a MotionCtx and finds its elements by class name inside the page.
@@ -26,7 +27,7 @@ export function createCtx(page: HTMLElement, mobile: boolean, cleanups: (() => v
     page,
     $: (s, r = page) => r.querySelector(s) as never,
     $$: (s, r = page) => [...r.querySelectorAll(s)] as never,
-    rem: () => innerWidth / 1728,
+    rem,
     mobile,
     introDelay: window.__evoReady ? 0 : 4.3,
     onRevert: fn => {

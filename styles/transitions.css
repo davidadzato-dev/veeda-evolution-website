@@ -1,5 +1,5 @@
 /* Page swipe, card zoom and the section-to-section transition.
-   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+   Phone rules (phones, and tablets held upright: see COMPACT in lib/env.ts) sit next to the desktop rules they adjust. */
 
 /* page swipe + shared-element zoom */
 #swipe {
@@ -35,7 +35,8 @@
   pointer-events: none;
   z-index: 50;
 }
-@media (min-width: 768px) {
+@media (min-width: 1200px) and (min-height: 521px),
+  (min-width: 768px) and (orientation: landscape) and (min-height: 521px) {
   .sec {
     will-change: clip-path;
   }

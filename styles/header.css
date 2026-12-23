@@ -1,5 +1,5 @@
 /* Header: logo, menu button, tagline badge and chapter counter.
-   Phone rules (below 768px) sit next to the desktop rules they adjust. */
+   Phone rules (phones, and tablets held upright: see COMPACT in lib/env.ts) sit next to the desktop rules they adjust. */
 
 /* header, tag, counter */
 #hdr {
@@ -67,7 +67,7 @@ body.tag-off #tag {
   transition: color 0.4s;
   pointer-events: none;
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   #hdr {
     height: 64px;
   }
@@ -99,7 +99,7 @@ body.on-cream #hdr .home {
   padding: 8rem 18rem 8rem 10rem;
   clip-path: polygon(0 0, 100% 0, 100% 70%, 94% 100%, 0 100%);
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-height: 520px) {
   body.on-cream #hdr .home {
     padding: 5px 12px 5px 6px;
   }
