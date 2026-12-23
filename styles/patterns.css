@@ -24,7 +24,8 @@
   width: 100%;
 }
 /* on very wide screens the edge drips spread across the extra width without getting longer */
-@media (min-width: 1200px) and (min-height: 521px), (min-width: 768px) and (orientation: landscape) and (min-height: 521px) {
+@media (min-width: 1200px) and (min-height: 521px),
+  (min-width: 768px) and (orientation: landscape) and (min-height: 521px) {
   .edgeDrips .dripBox {
     height: 100%;
     aspect-ratio: auto !important;
