@@ -43,7 +43,11 @@ export function WallSlogan({
             ['--shc' as string]: shadow,
           }}
         >
-          {l.t}
+          {[...l.t].map((ch, j) => (
+            <span key={j} className="wl">
+              {ch === ' ' ? '\u00a0' : ch}
+            </span>
+          ))}
         </div>
       ))}
     </Sec>

@@ -13,24 +13,39 @@
   position: absolute;
   pointer-events: none;
 }
-.drips svg {
-  display: block;
-  overflow: visible;
-}
 .edgeDrips {
   left: 0;
   top: 0;
   width: 100%;
   z-index: 3;
 }
+.dripBox {
+  position: relative;
+  width: 100%;
+}
+.dripBox .band {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+}
 .drips .d,
 .drips .long {
-  transform-box: fill-box;
+  position: absolute;
   transform-origin: 50% 0%;
+  will-change: transform;
+}
+.drips .d svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 .drips .drop {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0;
 }
 
 .shard,
@@ -52,6 +67,10 @@
   line-height: 1;
   white-space: nowrap;
   text-shadow: calc(var(--sh, 1) * 18rem) calc(var(--sh, 1) * 22rem) 0 var(--shc);
+  will-change: transform;
+}
+.wallLine .wl {
+  display: inline-block;
   will-change: transform;
 }
 

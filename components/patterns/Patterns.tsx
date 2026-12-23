@@ -42,20 +42,43 @@ function DripSvg({ w, h, band, c, seed }: { w: number; h: number; band: number; 
   // the longest drip keeps creeping, and now and then a drop falls off its tip (see effects/patterns.ts)
   const longest = drips.reduce((best, d, i) => (d[2] > drips[best][2] ? i : best), 0);
   const [lc, lw, ll] = drips[longest];
+  const pc = (v: number, of: number) => `${(v / of) * 100}%`;
+  // Each drip is its own small box, animated as a plain HTML element: Safari animates these
+  // reliably, where it mishandles transforms on shapes inside one big SVG.
+  const drip = ([dc, dw, len]: Drip, i: number) => {
+    const r = dw / 2,
+      sh = Math.min(14, r),
+      x = dc - r - sh,
+      bw = dw + 2 * sh,
+      bh = len + r;
+    const box: CSSProperties = { left: pc(x, w), top: pc(band, h), width: pc(bw, w), height: pc(bh, h) };
+    const shape = (
+      <svg viewBox={`${x} ${band} ${bw} ${bh}`} preserveAspectRatio="none">
+        <path d={dripPath([dc, dw, len], band)} fill={c} />
+      </svg>
+    );
+    return i === longest ? (
+      <div key={i} className="long" style={box}>
+        <div className="d" style={{ inset: 0 }}>
+          {shape}
+        </div>
+      </div>
+    ) : (
+      <div key={i} className="d" style={box}>
+        {shape}
+      </div>
+    );
+  };
+  const dr = lw * 0.42;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} width="100%" height="100%" aria-hidden>
-      {band > 0 && <rect className="band" x={0} y={0} width={w} height={band + 1} fill={c} />}
-      {drips.map((d, i) =>
-        i === longest ? (
-          <g key={i} className="long">
-            <path className="d" d={dripPath(d, band)} fill={c} />
-          </g>
-        ) : (
-          <path key={i} className="d" d={dripPath(d, band)} fill={c} />
-        ),
-      )}
-      <circle className="drop" cx={lc} cy={band + ll + lw * 0.45} r={lw * 0.42} fill={c} opacity={0} />
-    </svg>
+    <div className="dripBox" style={{ aspectRatio: `${w} / ${h}` }} aria-hidden>
+      {band > 0 && <div className="band" style={{ height: pc(band + 1, h), background: c }} />}
+      {drips.map(drip)}
+      <div
+        className="drop"
+        style={{ left: pc(lc - dr, w), top: pc(band + ll + lw * 0.45 - dr, h), width: pc(2 * dr, w), background: c }}
+      />
+    </div>
   );
 }
 

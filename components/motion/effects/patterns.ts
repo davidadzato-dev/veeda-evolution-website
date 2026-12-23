@@ -75,10 +75,19 @@ export function edgeDrips({ $, $$, rem, mobile }: MotionCtx) {
   });
 }
 
-/** The wall slogans: the words slide in sideways as the section arrives; the shadow lands as it settles. */
-export function wallSlogans({ $$, mobile }: MotionCtx) {
+/**
+ * The wall slogans.
+ *   drift    each line slides in sideways as the section arrives (scrubbed with the scroll)
+ *   stamp    once the wall is in place, the letters are stamped on one by one, each landing a little crooked
+ *            and settling, then the hard shadow lands under them
+ *   lift     on desktop the letters near the mouse rise off the wall, like loose stencils
+ */
+export function wallSlogans({ $$, mobile, rem, onRevert }: MotionCtx) {
   $$('.wallSec').forEach(sec => {
-    $$('.wallLine', sec).forEach(l => {
+    const lines = $$('.wallLine', sec);
+    const letters = $$('.wl', sec).filter(l => l.textContent!.trim());
+
+    lines.forEach(l => {
       const dir = +(l.dataset.dir || 1);
       gsap.fromTo(
         l,
@@ -89,17 +98,45 @@ export function wallSlogans({ $$, mobile }: MotionCtx) {
           scrollTrigger: { trigger: sec, start: 'top bottom', end: mobile ? 'top 20%' : 'top top', scrub: 0.6 },
         },
       );
-      if (mobile) return;
-      gsap.fromTo(
-        l,
-        { '--sh': 0 },
-        {
-          '--sh': 1,
-          duration: 0.5,
-          ease: 'back.out(3)',
-          scrollTrigger: { trigger: sec, start: 'top 6%', toggleActions: 'play none none reverse' },
-        },
-      );
+    });
+
+    gsap.set(lines, { '--sh': 0 });
+    gsap.set(letters, {
+      yPercent: -70,
+      opacity: 0,
+      scale: 1.25,
+      rotation: (i: number) => (i % 2 ? 1 : -1) * (5 + jitter(i, 7) * 7),
+    });
+    gsap
+      .timeline({
+        scrollTrigger: { trigger: sec, start: mobile ? 'top 70%' : 'top 8%', toggleActions: 'play none none reverse' },
+      })
+      .to(letters, {
+        yPercent: 0,
+        opacity: 1,
+        scale: 1,
+        duration: 0.5,
+        ease: 'back.out(2.2)',
+        stagger: 0.05,
+      })
+      .to(letters, { rotation: 0, duration: 0.6, ease: 'elastic.out(1, 0.5)', stagger: 0.03 }, 0.25)
+      .to(lines, { '--sh': 1, duration: 0.45, ease: 'back.out(3)', stagger: 0.1 }, '-=0.55');
+
+    if (mobile || !matchMedia('(pointer: fine)').matches) return;
+    const lift = letters.map(l => gsap.quickTo(l, 'y', { duration: 0.45, ease: 'power3.out' }));
+    const reach = 300 * rem();
+    const onMove = (e: MouseEvent) =>
+      letters.forEach((l, i) => {
+        const b = l.getBoundingClientRect();
+        const d = Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2));
+        lift[i](-Math.max(0, 1 - d / reach) * 34 * rem());
+      });
+    const onLeave = () => lift.forEach(q => q(0));
+    sec.addEventListener('mousemove', onMove);
+    sec.addEventListener('mouseleave', onLeave);
+    onRevert(() => {
+      sec.removeEventListener('mousemove', onMove);
+      sec.removeEventListener('mouseleave', onLeave);
     });
   });
 }
