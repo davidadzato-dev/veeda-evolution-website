@@ -54,7 +54,7 @@ export default function Home() {
         <Btn href="/about/" x={32} y={1230}>
           About us
         </Btn>
-        <Shard h={1500} paths={[['M270 1160 L480 1050 L400 1160 L512 1148 L310 1332 L372 1210 Z', C.orange]]} />
+        <Shard h={1500} paths={[['M540 1160 L750 1050 L670 1160 L782 1148 L580 1332 L642 1210 Z', C.orange]]} />
         <Abs x={836} y={920} w={860} h={480} cls="reelTile" ph="zenith" s={{ cursor: 'pointer' }} m={{ mt: 12 }} />
         <Abs x={836} y={1414} fs={22} c={C.yellow}>
           E-volution® Showreel

@@ -193,7 +193,7 @@ export default function Work() {
       </Sec>
 
       <Sec bg={C.cream} ch="Every event" h={1300}>
-        <EdgeDrips c={C.night} seed={12} />
+        <EdgeDrips c={C.night} seed={12} h={140} />
         <Abs x={60} y={150} fs={96} c={C.night} cls="unb" s={{ letterSpacing: '-.03em' }} as="h2" m={{ fs: 40 }}>
           Every event
         </Abs>

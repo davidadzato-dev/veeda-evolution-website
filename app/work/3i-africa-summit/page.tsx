@@ -26,8 +26,8 @@ export default function Case() {
         ]}
         words={['3i Africa', 'Summit,', 'Accra 2026.']}
         shards={[
-          ['M1240 100 L1520 150 L1300 222 Z', C.orange],
-          ['M240 1000 L520 830 L560 870 L280 1040 Z', C.yellow],
+          ['M1320 90 L1600 140 L1380 212 Z', C.orange],
+          ['M1420 720 L1660 600 L1690 640 L1450 760 Z', C.yellow],
         ]}
       />
 
@@ -157,7 +157,7 @@ export default function Case() {
       </Sec>
 
       <Sec bg={C.cream} ch="More from 2026" h={1117}>
-        <EdgeDrips c={C.red} seed={10} />
+        <EdgeDrips c={C.red} seed={10} h={140} />
         <Abs x={60} y={150} fs={96} c={C.night} cls="unb" s={{ letterSpacing: '-.03em' }} as="h2" m={{ fs: 36 }}>
           More from 2026
         </Abs>

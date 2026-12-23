@@ -150,7 +150,7 @@ export default function Contact() {
             Address to confirm
           </T>
         </Abs>
-        <Shard h={1117} paths={[['M1480 150 L1700 110 L1560 260 Z', C.yellow]]} />
+        <Shard h={1117} paths={[['M1480 690 L1700 760 L1550 870 Z', C.yellow]]} />
         <Abs
           x={908}
           y={190}
