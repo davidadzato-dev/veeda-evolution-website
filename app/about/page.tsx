@@ -43,7 +43,7 @@ export default function About() {
         <Abs r={60} y={380} fs={190} c={C.yellow} cls="unb weR" m={{ fs: 56, o: 0 }}>
           ARE
         </Abs>
-        <Abs x={560} y={250} w={600} h={300} cls="E weP" ph="i3room" m={{ o: 2 }} />
+        <Abs x={560} y={250} w={600} h={300} cls="E weP" ph="i3panel" m={{ o: 2 }} />
         <Abs x={560} y={580} w={600} fs={22} c={C.yellow} cls="unb" s={{ lineHeight: 1.18 }} m={{ o: 3 }}>
           A GLOBAL MARKETING COMMUNICATIONS FIRM WITH FOOTPRINTS IN AFRICA, EUROPE, NORTH AMERICA AND THE MIDDLE EAST.
         </Abs>
