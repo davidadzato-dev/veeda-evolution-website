@@ -33,7 +33,7 @@ export function Cursor() {
       const link = !view && t.closest('a,button,.seal');
       cur.classList.toggle('big', !!view);
       cur.classList.toggle('lnk', !!link);
-      tag.textContent = t.closest('.playb') ? 'PLAY' : view ? 'VIEW' : '';
+      tag.textContent = t.closest('.playb,[data-reel]') ? 'PLAY' : view ? 'VIEW' : '';
       cur.classList.toggle('hide', !!t.closest('.lp .lpLogo,.lp .lpCard'));
     };
     const down = () => gsap.to(img, { scale: 0.8, duration: 0.15 });

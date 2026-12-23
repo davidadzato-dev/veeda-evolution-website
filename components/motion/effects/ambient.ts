@@ -3,10 +3,36 @@ import gsap from 'gsap';
 import type { MotionCtx } from '../utils';
 
 /** Desktop: the floating play button, photo riders, badges and the About "We are" words sliding in. */
-export function desktopFloats({ $$, rem }: MotionCtx) {
-  $$('.playb').forEach(b =>
-    gsap.to(b, { x: 520 * rem(), y: 40 * rem(), duration: 3, yoyo: true, repeat: -1, ease: 'sine.inOut' }),
-  );
+export function desktopFloats({ $$, rem, onRevert }: MotionCtx) {
+  // The play button stays where it is and breathes; when the mouse comes near it leans towards it,
+  // so it meets you instead of running away (the whole reel picture plays the reel too).
+  $$('.playb').forEach(b => {
+    gsap.to(b, { scale: 1.06, duration: 1.2, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    const sec = b.closest<HTMLElement>('.sec');
+    if (!sec || !matchMedia('(pointer: fine)').matches) return;
+    const toX = gsap.quickTo(b, 'x', { duration: 0.6, ease: 'power3.out' }),
+      toY = gsap.quickTo(b, 'y', { duration: 0.6, ease: 'power3.out' });
+    const onMove = (e: MouseEvent) => {
+      const r = b.getBoundingClientRect();
+      const cx = r.left + r.width / 2 - +gsap.getProperty(b, 'x'),
+        cy = r.top + r.height / 2 - +gsap.getProperty(b, 'y');
+      const dx = e.clientX - cx,
+        dy = e.clientY - cy,
+        pull = Math.max(0, 1 - Math.hypot(dx, dy) / (380 * rem()));
+      toX(dx * pull * 0.45);
+      toY(dy * pull * 0.45);
+    };
+    const onLeave = () => {
+      toX(0);
+      toY(0);
+    };
+    sec.addEventListener('mousemove', onMove);
+    sec.addEventListener('mouseleave', onLeave);
+    onRevert(() => {
+      sec.removeEventListener('mousemove', onMove);
+      sec.removeEventListener('mouseleave', onLeave);
+    });
+  });
   $$('.rider').forEach((r, i) =>
     gsap.to(r, { y: (i % 2 ? -24 : 24) * rem(), duration: 1.6 + i * 0.3, yoyo: true, repeat: -1, ease: 'sine.inOut' }),
   );
