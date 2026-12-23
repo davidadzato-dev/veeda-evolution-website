@@ -55,7 +55,7 @@ export function casesPin({ $, $$, rem }: MotionCtx) {
       scrollTrigger: {
         trigger: sec,
         start: 'top top',
-        end: '+=300%',
+        end: '+=360%',
         pin: true,
         scrub: 0.6,
         onUpdate: st => {
@@ -137,7 +137,7 @@ export function eventsPin({ $, $$, rem }: MotionCtx) {
     ScrollTrigger.create({
       trigger: sec,
       start: 'top top',
-      end: '+=220%',
+      end: '+=300%',
       pin: true,
       scrub: true,
       onUpdate: s => update(s.progress),
@@ -179,7 +179,7 @@ export function yearsPin({ $, $$, rem }: MotionCtx) {
     ScrollTrigger.create({
       trigger: sec,
       start: 'top top',
-      end: '+=180%',
+      end: '+=250%',
       pin: true,
       scrub: true,
       onUpdate: s => update(s.progress),
@@ -222,7 +222,7 @@ export function typesPin({ $, $$, rem }: MotionCtx) {
     ScrollTrigger.create({
       trigger: sec,
       start: 'top top',
-      end: '+=240%',
+      end: '+=300%',
       pin: true,
       scrub: true,
       onUpdate: s => update(s.progress),

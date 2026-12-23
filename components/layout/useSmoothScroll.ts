@@ -14,7 +14,7 @@ export function useSmoothScroll() {
       window.__evoReady = true;
       return;
     }
-    const lenis = new Lenis({ lerp: 0.09 });
+    const lenis = new Lenis({ lerp: 0.07, wheelMultiplier: 0.8 });
     window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (t: number) => lenis.raf(t * 1000);
